@@ -4,79 +4,121 @@ package com.learneo.controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import com.learneo.entity.User;
 import com.learneo.service.UserService;
 import com.learneo.dto.LoginRequest;
+import com.learneo.dto.LoginResponse;
+import com.learneo.security.JwtService;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
-    public UserController(UserService userService) {
+    public UserController(
+            UserService userService,
+            JwtService jwtService) {
+
         this.userService = userService;
+        this.jwtService = jwtService;
     }
 
-    // User Registration API
+    // Register User
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
-        try {
-            User savedUser = userService.registerUser(user);
-            savedUser.setPassword(null);
-            return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
+
+        User savedUser = userService.registerUser(user);
+        savedUser.setPassword(null);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(savedUser);
     }
 
-    // User Login API
+    // Login User
     @PostMapping("/login")
-    public ResponseEntity<?> loginUser(@RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<?> loginUser(
+            @RequestBody LoginRequest loginRequest) {
+
+        // Validate request
+        if (loginRequest == null
+                || loginRequest.getEmail() == null
+                || loginRequest.getEmail().isBlank()
+                || loginRequest.getPassword() == null
+                || loginRequest.getPassword().isBlank()) {
+
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Email and password are required");
+        }
+
         try {
+
             User user = userService.loginUser(
-                    loginRequest.getEmail(),
+                    loginRequest.getEmail().trim(),
                     loginRequest.getPassword()
             );
 
-            user.setPassword(null);
-            return ResponseEntity.ok(user);
+            String token = jwtService.generateToken(user);
+
+            LoginResponse response = new LoginResponse(
+                    token,
+                    user.getId(),
+                    user.getName(),
+                    user.getEmail()
+            );
+
+            return ResponseEntity.ok(response);
 
         } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Invalid email or password");
         }
     }
 
-    // View User Profile API
+    // Get User Profile
     @GetMapping("/profile/{id}")
-    public ResponseEntity<?> getUserProfile(@PathVariable("id") Long id) {
-        try {
-            User user = userService.getUserProfile(id);
-            user.setPassword(null);
-            return ResponseEntity.ok(user);
+    public ResponseEntity<?> getUserProfile(
+            @PathVariable("id") Long id,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        User user = userService.getUserProfile(id);
+
+        if (!user.getEmail().equals(userDetails.getUsername())) {
+
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body("You cannot access another user's profile");
         }
+
+        user.setPassword(null);
+
+        return ResponseEntity.ok(user);
     }
 
-    // Update User Profile API
+    // Update User Profile
     @PutMapping("/profile/{id}")
     public ResponseEntity<?> updateUserProfile(
             @PathVariable("id") Long id,
-            @RequestBody User updatedUser) {
+            @RequestBody User updatedUser,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        try {
-            User user = userService.updateUserProfile(id, updatedUser);
+        User existingUser = userService.getUserProfile(id);
 
-            // Hide password
-            user.setPassword(null);
+        if (!existingUser.getEmail().equals(userDetails.getUsername())) {
 
-            return ResponseEntity.ok(user);
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body("You cannot update another user's profile");
         }
+
+        User user = userService.updateUserProfile(id, updatedUser);
+
+        user.setPassword(null);
+
+        return ResponseEntity.ok(user);
     }
+
 }

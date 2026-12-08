@@ -6,6 +6,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.learneo.entity.User;
 import com.learneo.repository.UserRepository;
+import com.learneo.exception.ResourceAlreadyExistsException;
 
 @Service
 public class UserService {
@@ -13,68 +14,70 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository,
-                       PasswordEncoder passwordEncoder) {
+    public UserService(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
+
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Register new user
+    // Register User
     public User registerUser(User user) {
 
-        // Check duplicate email
         if (userRepository.existsByEmail(user.getEmail())) {
-            throw new RuntimeException("Email already registered!");
+            throw new ResourceAlreadyExistsException(
+                    "Email already registered!");
         }
 
-        // Hash password
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        // Save user
+        // Always assign normal USER role during registration
+        user.setRole("USER");
+        user.setActive(true);
+
         return userRepository.save(user);
     }
 
-    // Login existing user
+    // Login User
     public User loginUser(String email, String password) {
 
-        // Find user by email
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Email not found!"));
+                .orElseThrow(() ->
+                        new RuntimeException("Email not found!"));
 
-        // Verify password
         if (!passwordEncoder.matches(password, user.getPassword())) {
             throw new RuntimeException("Invalid password!");
+        }
+
+        if (Boolean.FALSE.equals(user.getActive())) {
+            throw new RuntimeException(
+                    "Your account is deactivated!");
         }
 
         return user;
     }
 
-    // Get user profile by ID
+    // Get User Profile
     public User getUserProfile(Long id) {
+
         return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found!"));
+                .orElseThrow(() ->
+                        new RuntimeException("User not found!"));
     }
 
-    // Update user profile
+    // Update User Profile
     public User updateUserProfile(Long id, User updatedUser) {
 
-        // Find existing user
         User existingUser = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found!"));
+                .orElseThrow(() ->
+                        new RuntimeException("User not found!"));
 
-        // Update name
         existingUser.setName(updatedUser.getName());
-
-        // Update bio
         existingUser.setBio(updatedUser.getBio());
-
-        // Update phone
         existingUser.setPhone(updatedUser.getPhone());
-
-        // Update profile photo
         existingUser.setProfilePhoto(updatedUser.getProfilePhoto());
 
-        // Save updated profile
         return userRepository.save(existingUser);
     }
 }
