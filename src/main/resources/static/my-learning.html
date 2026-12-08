@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learneo | My Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#10172d;--blue:#5268ed;--violet:#8265e9;
+ --bg:#f6f7fc;--white:#fff;--text:#202943;
+ --muted:#8790a5;--border:#e9ebf3;--green:#20a779;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:white;padding:25px 16px;position:fixed;inset:0 auto 0 0;overflow-y:auto}
+.brand{font:800 27px Manrope;padding:0 12px 30px}
+.brand span{color:#8d82ff}
+.nav-label{font-size:10px;letter-spacing:1.4px;color:#7f89a5;padding:18px 12px 8px;font-weight:800}
+.nav-link{display:block;width:100%;text-decoration:none;color:#b8c0d5;padding:12px;border-radius:10px;margin:3px 0;font-size:13px}
+.nav-link:hover,.nav-link.active{background:#ffffff15;color:white}
+.nav-link.active{box-shadow:inset 3px 0 #8b7bff}
+.main{margin-left:250px;width:calc(100% - 250px);padding:30px 38px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.search{width:330px;padding:12px 15px;border:1px solid var(--border);border-radius:10px;outline:none}
+.avatar{width:42px;height:42px;background:#e8e6ff;color:#6251ce;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+h1{font:800 27px Manrope;margin:0 0 7px}
+.subtitle{font-size:13px;color:var(--muted)}
+.primary,.secondary,.outline{border:0;border-radius:9px;padding:11px 17px;font-weight:700;font-size:12px}
+.primary{background:var(--blue);color:white}
+.secondary{background:#efefff;color:#5552c8}
+.outline{background:white;border:1px solid var(--border);color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
+.stat{background:white;border:1px solid var(--border);border-radius:14px;padding:19px}
+.stat small{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font:800 25px Manrope;margin-top:9px}
+.tabs{display:flex;gap:10px;border-bottom:1px solid var(--border);margin:25px 0}
+.tab{padding:12px 18px;border:0;background:none;color:var(--muted);font-weight:700;border-bottom:2px solid transparent}
+.tab.active{color:var(--blue);border-color:var(--blue)}
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-card{background:white;border:1px solid var(--border);border-radius:15px;padding:20px}
+.skill-top{display:flex;justify-content:space-between;align-items:flex-start}
+.skill-icon{width:45px;height:45px;background:#efefff;border-radius:12px;display:grid;place-items:center;font-size:21px}
+.skill-card h3{font:700 16px Manrope;margin:15px 0 6px}
+.skill-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.level{display:inline-block;background:#f0efff;color:#6354cf;border-radius:6px;padding:5px 9px;font-size:10px}
+.progress-info{display:flex;justify-content:space-between;font-size:11px;margin:15px 0 7px}
+.progress{height:7px;border-radius:20px;background:#eeeef5;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#5268ed,#8265e9);border-radius:20px}
+.skill-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.empty{background:white;border:1px solid var(--border);border-radius:14px;padding:45px;text-align:center;color:var(--muted);font-size:13px}
+.modal-bg{display:none;position:fixed;inset:0;background:#10172d88;z-index:50;place-items:center;padding:20px}
+.modal-bg.show{display:grid}
+.modal{background:white;border-radius:16px;padding:25px;width:min(440px,100%);max-height:90vh;overflow:auto}
+.modal h2{font:800 20px Manrope;margin-top:0}
+.field{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:9px;margin:7px 0 15px;outline:none}
+label{font-size:11px;font-weight:700}
+.close{float:right;background:none;border:0;font-size:23px}
+.notice{background:#efefff;color:#5953bd;padding:14px;border-radius:11px;font-size:12px;line-height:1.6;margin:20px 0}
+.mobile-menu{display:none}
+@media(max-width:900px){
+ .main{padding:22px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .sidebar{width:220px;transform:translateX(-100%);z-index:20;transition:.2s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%;padding:17px}
+ .skill-grid{grid-template-columns:1fr}
+ .heading{align-items:flex-start;flex-direction:column}
+ .mobile-menu{display:inline-block}
+ .search{width:75%}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">learn<span>eo.</span></div>
+ <div class="nav-label">WORKSPACE</div>
+ <a class="nav-link" href="/dashboard.html">⌂ Dashboard</a>
+ <a class="nav-link" href="/dashboard.html">♙ Find Teachers</a>
+ <a class="nav-link" href="/dashboard.html">♧ Find Learners</a>
+ <a class="nav-link active" href="/my-learning.html">▤ My Learning</a>
+ <a class="nav-link" href="/my-teaching.html">◈ My Teaching</a>
+ <div class="nav-label">COLLABORATION</div>
+ <a class="nav-link" href="/requests.html">⇄ Requests & Offers</a>
+ <a class="nav-link" href="/messages.html">▧ Messages</a>
+ <a class="nav-link" href="/sessions.html">▣ Sessions</a>
+ <div class="nav-label">MORE</div>
+ <a class="nav-link" href="/favorites.html">♡ Favorites</a>
+ <a class="nav-link" href="/notifications.html">♢ Notifications</a>
+ <a class="nav-link" href="/reviews.html">☆ Reviews</a>
+ <a class="nav-link" href="/earnings.html">₹ Earnings</a>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="outline mobile-menu" id="menuBtn">☰</button>
+   <input class="search" id="searchInput" placeholder="Search my learning skills...">
+  </div>
+  <div class="avatar" id="avatar">S</div>
+ </div>
+
+ <div class="heading">
+  <div>
+   <h1>My Learning 📚</h1>
+   <div class="subtitle">Build new skills, track your progress and achieve your goals.</div>
+  </div>
+  <button class="primary" id="addSkillBtn">+ Add Learning Interest</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small>Total Learning Skills</small>
+   <strong id="totalSkills">0</strong>
+  </div>
+  <div class="stat">
+   <small>Skills In Progress</small>
+   <strong id="activeSkills">0</strong>
+  </div>
+  <div class="stat">
+   <small>Completed Skills</small>
+   <strong id="completedSkills">0</strong>
+  </div>
+ </div>
+
+ <div class="notice">
+  💡 <strong>Your learning journey starts here!</strong>
+  Add the skills you want to learn. You can discover teachers for these skills from the marketplace.
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" data-tab="interests">My Interests</button>
+  <button class="tab" data-tab="progress">Learning Progress</button>
+ </div>
+
+ <section id="interests">
+  <div class="skill-grid" id="skillGrid">
+   <div class="empty">Loading your learning interests...</div>
+  </div>
+ </section>
+
+ <section id="progress" style="display:none">
+  <div class="empty">
+   <h3>📈 Your Learning Progress</h3>
+   <p>Progress tracking will be available as you complete your learning sessions.</p>
+  </div>
+ </section>
+
+</main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-bg" id="skillModal">
+ <div class="modal">
+  <button class="close" id="closeModal">×</button>
+  <h2 id="modalTitle">Add Learning Interest</h2>
+
+  <form id="skillForm">
+
+   <label>Skill Name</label>
+   <input class="field" id="skillName" required placeholder="e.g. Java, Python, Web Development">
+
+   <label>Current Level</label>
+   <select class="field" id="skillLevel">
+    <option value="BEGINNER">Beginner</option>
+    <option value="INTERMEDIATE">Intermediate</option>
+    <option value="ADVANCED">Advanced</option>
+   </select>
+
+   <label>What do you want to learn?</label>
+   <textarea class="field" id="skillDescription" rows="3" placeholder="Describe your learning goal..."></textarea>
+
+   <button class="primary" id="saveBtn" style="width:100%">Save Learning Interest</button>
+  </form>
+ </div>
+</div>
+
+<script>
+const API='/api';
+
+const userId=localStorage.getItem('userId')||sessionStorage.getItem('userId');
+const token=localStorage.getItem('token')||sessionStorage.getItem('token');
+const tokenType=localStorage.getItem('tokenType')||sessionStorage.getItem('tokenType')||'Bearer';
+
+let skills=[];
+let editingId=null;
+
+function headers(){
+ return {
+  'Content-Type':'application/json',
+  ...(token?{'Authorization':tokenType+' '+token}:{})
+ };
+}
+
+async function api(url,options={}){
+ const response=await fetch(url,{
+  ...options,
+  headers:{...headers(),...(options.headers||{})}
+ });
+
+ if(response.status===401){
+  alert('Session expired. Please login again.');
+  location.href='/login.html';
+  throw new Error('Unauthorized');
+ }
+
+ const text=await response.text();
+
+ if(!response.ok){
+  throw new Error(text||'API request failed');
+ }
+
+ if(!text)return null;
+
+ try{return JSON.parse(text)}
+ catch{return text}
+}
+
+function openModal(item=null){
+ editingId=item?item.id:null;
+
+ document.getElementById('modalTitle').textContent=
+  item?'Edit Learning Interest':'Add Learning Interest';
+
+ document.getElementById('skillName').value=
+  item?getSkillName(item):'';
+
+ document.getElementById('skillName').disabled=!!item;
+
+ document.getElementById('skillLevel').value=
+  item?.skillLevel||'BEGINNER';
+
+ document.getElementById('skillDescription').value=
+  item?.description||'';
+
+ document.getElementById('saveBtn').textContent=
+  item?'Update Learning Interest':'Save Learning Interest';
+
+ document.getElementById('skillModal').classList.add('show');
+}
+
+function closeModal(){
+ document.getElementById('skillModal').classList.remove('show');
+ document.getElementById('skillForm').reset();
+ document.getElementById('skillName').disabled=false;
+ editingId=null;
+}
+
+document.getElementById('addSkillBtn').onclick=()=>openModal();
+document.getElementById('closeModal').onclick=closeModal;
+
+document.getElementById('menuBtn').onclick=()=>{
+ document.getElementById('sidebar').classList.toggle('open');
+};
+
+document.getElementById('skillModal').addEventListener('click',event=>{
+ if(event.target.id==='skillModal')closeModal();
+});
+
+document.querySelectorAll('.tab').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(tab=>tab.classList.remove('active'));
+  button.classList.add('active');
+
+  document.getElementById('interests').style.display=
+   button.dataset.tab==='interests'?'block':'none';
+
+  document.getElementById('progress').style.display=
+   button.dataset.tab==='progress'?'block':'none';
+ });
+});
+
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,char=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[char]));
+}
+
+function getSkillName(item){
+ return item.skill?.name||item.skillName||item.name||'Untitled Skill';
+}
+
+function getLevel(item){
+ return item.skillLevel||item.level||'BEGINNER';
+}
+
+function renderSkills(){
+
+ const query=document.getElementById('searchInput').value.toLowerCase();
+
+ const filtered=skills.filter(item=>
+  getSkillName(item).toLowerCase().includes(query)
+ );
+
+ document.getElementById('totalSkills').textContent=skills.length;
+ document.getElementById('activeSkills').textContent=skills.length;
+
+ // Completion tracking is not implemented in the backend yet.
+ document.getElementById('completedSkills').textContent='0';
+
+ const grid=document.getElementById('skillGrid');
+
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No learning interests found. Click Add Learning Interest to get started.</div>';
+  return;
+ }
+
+ grid.innerHTML=filtered.map(item=>{
+
+  const name=getSkillName(item);
+  const level=getLevel(item);
+  const description=item.description||'Your learning journey for '+name+' starts here.';
+  const id=Number(item.id);
+
+  return `
+   <article class="skill-card">
+
+    <div class="skill-top">
+     <div class="skill-icon">📘</div>
+     <span class="level">${escapeHtml(level)}</span>
+    </div>
+
+    <h3>${escapeHtml(name)}</h3>
+    <p>${escapeHtml(description)}</p>
+
+    <div class="progress-info">
+     <span>Learning progress</span>
+     <strong>Not tracked</strong>
+    </div>
+
+    <div class="progress"><div style="width:0%"></div></div>
+
+    <div class="skill-actions">
+     <button class="secondary" onclick="findTeachers(${JSON.stringify(name)})">
+      Find Teachers
+     </button>
+
+     <button class="outline" onclick="editSkill(${id})">
+      Edit
+     </button>
+
+     <button class="outline" onclick="removeSkill(${id})">
+      Remove
+     </button>
+    </div>
+
+   </article>
+  `;
+ }).join('');
+}
+
+async function loadSkills(){
+
+ if(!token||!userId){
+  location.href='/login.html';
+  return;
+ }
+
+ try{
+
+  const data=await api(API+'/user-skills/'+userId);
+
+  skills=Array.isArray(data)?data:[];
+
+  skills=skills.filter(item=>
+   String(item.skillType||item.type||'').toUpperCase()==='LEARN'
+  );
+
+  renderSkills();
+
+ }catch(error){
+
+  console.error('Loading skills:',error);
+
+  document.getElementById('skillGrid').innerHTML=
+   '<div class="empty">Unable to load learning interests: '+escapeHtml(error.message)+'</div>';
+ }
+}
+
+// Find skill in catalogue
+async function findSkillByName(name){
+
+ let data=await api(
+  API+'/skills/search?name='+encodeURIComponent(name)
+ );
+
+ if(Array.isArray(data)){
+  data=data.find(skill=>
+   skill.name?.toLowerCase()===name.toLowerCase()
+  )||data[0];
+ }
+
+ return data;
+}
+
+// ADD learning interest
+async function addSkill(name,level,description){
+
+ const skill=await findSkillByName(name);
+
+ if(!skill||!skill.id){
+  alert('This skill is not available in the skill catalogue yet. Please add it to the skills catalogue first.');
+  return;
+ }
+
+ const requestBody={
+  skillType:'LEARN',
+  skillLevel:level,
+  description:description
+ };
+
+ await api(
+  API+'/user-skills/'+userId+'/'+skill.id,
+  {
+   method:'POST',
+   body:JSON.stringify(requestBody)
+  }
+ );
+
+ closeModal();
+ await loadSkills();
+
+ alert('Learning interest added successfully!');
+}
+
+// UPDATE learning interest
+async function updateSkill(id,level,description){
+
+ const requestBody={
+  skillType:'LEARN',
+  skillLevel:level,
+  description:description
+ };
+
+ await api(
+  API+'/user-skills/'+id,
+  {
+   method:'PUT',
+   body:JSON.stringify(requestBody)
+  }
+ );
+
+ closeModal();
+ await loadSkills();
+
+ alert('Learning interest updated successfully!');
+}
+
+// EDIT
+function editSkill(id){
+
+ const item=skills.find(skill=>Number(skill.id)===Number(id));
+
+ if(!item){
+  alert('Skill not found.');
+  return;
+ }
+
+ openModal(item);
+}
+
+// SAVE FORM
+document.getElementById('skillForm').addEventListener('submit',async event=>{
+
+ event.preventDefault();
+
+ const name=document.getElementById('skillName').value.trim();
+ const level=document.getElementById('skillLevel').value;
+ const description=document.getElementById('skillDescription').value.trim();
+
+ if(!name)return;
+
+ const saveBtn=document.getElementById('saveBtn');
+ saveBtn.disabled=true;
+ saveBtn.textContent='Saving...';
+
+ try{
+
+  if(editingId){
+   await updateSkill(editingId,level,description);
+  }else{
+   await addSkill(name,level,description);
+  }
+
+ }catch(error){
+
+  console.error('Saving skill:',error);
+  alert('Unable to save learning interest: '+error.message);
+
+ }finally{
+
+  saveBtn.disabled=false;
+  saveBtn.textContent=editingId?'Update Learning Interest':'Save Learning Interest';
+ }
+});
+
+// DELETE
+async function removeSkill(id){
+
+ if(!id||!confirm('Are you sure you want to remove this learning interest?')){
+  return;
+ }
+
+ try{
+
+  await api(API+'/user-skills/'+id,{
+   method:'DELETE'
+  });
+
+  await loadSkills();
+
+  alert('Learning interest removed successfully!');
+
+ }catch(error){
+
+  console.error(error);
+  alert('Unable to remove skill: '+error.message);
+ }
+}
+
+// FIND TEACHERS
+function findTeachers(skill){
+
+ location.href='/dashboard.html?skill='+encodeURIComponent(skill)+'&section=teachers';
+}
+
+// SEARCH
+document.getElementById('searchInput').addEventListener('input',renderSkills);
+
+// USER AVATAR
+const name=localStorage.getItem('name')||sessionStorage.getItem('name')||'Student';
+
+document.getElementById('avatar').textContent=
+ name.split(' ').map(part=>part[0]).slice(0,2).join('').toUpperCase();
+
+// INITIAL LOAD
+loadSkills();
+</script>
+</body>
+</html>
