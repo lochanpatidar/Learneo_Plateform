@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Learneo</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: #f5f7ff;
+        }
+
+        .register-wrapper {
+            min-height: calc(100vh - 82px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .register-left {
+            background: linear-gradient(145deg, #14264f, #4169e1);
+            color: white;
+            padding: 70px 12%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-left h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 45px;
+            line-height: 1.2;
+            margin: 25px 0;
+        }
+
+        .register-left h1 span {
+            color: #b9caff;
+        }
+
+        .register-left p {
+            color: #d8e1ff;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .register-tag {
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            color: #cbd8ff;
+        }
+
+        .register-note {
+            margin-top: 45px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            font-size: 13px;
+            color: #e0e8ff;
+        }
+
+        .register-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 25px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(30,50,100,0.08);
+        }
+
+        .register-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .register-subtitle {
+            color: #78839a;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .register-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .register-card input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e0e5f0;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .register-card input:focus {
+            border-color: #4169e1;
+            box-shadow: 0 0 0 3px rgba(65,105,225,0.1);
+        }
+
+        .register-submit {
+            width: 100%;
+            padding: 15px;
+            background: #4169e1;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-submit:hover {
+            background: #294fc2;
+            transform: translateY(-2px);
+        }
+
+        .login-text {
+            text-align: center;
+            font-size: 13px;
+            color: #78839a;
+            margin-top: 23px;
+        }
+
+        .login-text a {
+            color: #4169e1;
+            font-weight: 700;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #78839a;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .register-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .register-left {
+                padding: 45px 8%;
+            }
+
+            .register-left h1 {
+                font-size: 34px;
+            }
+
+            .register-note {
+                margin-top: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 28px 22px;
+            }
+
+            .register-left h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Learneo<span>.</span>
+        </a>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="login-btn">Home</a>
+            <a href="login.html" class="signup-btn">Login</a>
+        </div>
+    </header>
+
+    <main class="register-wrapper">
+
+        <!-- LEFT SIDE -->
+        <section class="register-left">
+
+            <span class="register-tag">
+                ✦ JOIN THE LEARNEO COMMUNITY
+            </span>
+
+            <h1>
+                Start your journey
+                towards <span>growth.</span>
+            </h1>
+
+            <p>
+                Create your account and connect with learners,
+                share your knowledge and discover new skills.
+            </p>
+
+            <div class="register-note">
+                ✧ Learn something new. Teach what you know.
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <section class="register-right">
+
+            <div class="register-card">
+
+                <h2>Create Account</h2>
+
+                <p class="register-subtitle">
+                    Fill in your details to get started.
+                </p>
+
+                <form id="registerForm">
+
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                        maxlength="100"
+                    >
+
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        maxlength="15"
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                        minlength="8"
+                    >
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                    <button type="submit" class="register-submit">
+                        Create My Account →
+                    </button>
+
+                </form>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+	<script src="js/script.js"></script>
+
+</body>
+</html>
