@@ -13,4 +13,11 @@ public interface LearningRequestRepository
     List<LearningRequest> findByLearnerId(Long learnerId);
 
     List<LearningRequest> findByTeacherId(Long teacherId);
+
+    boolean existsByLearnerIdAndTeacherIdAndSkillIdAndStatus(
+            Long learnerId,
+            Long teacherId,
+            Long skillId,
+            String status
+    );
 }

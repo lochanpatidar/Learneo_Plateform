@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import com.learneo.dto.LearningRequestDTO;
@@ -18,29 +20,20 @@ public class LearningRequestController {
 
     private final LearningRequestService requestService;
 
-    public LearningRequestController(
-            LearningRequestService requestService) {
+    public LearningRequestController(LearningRequestService requestService) {
         this.requestService = requestService;
     }
 
-    // Convert entity into safe response DTO
-    private LearningRequestResponse convertToResponse(
-            LearningRequest request) {
-
-        LearningRequestResponse response =
-                new LearningRequestResponse();
+    private LearningRequestResponse convertToResponse(LearningRequest request) {
+        LearningRequestResponse response = new LearningRequestResponse();
 
         response.setId(request.getId());
-
         response.setLearnerId(request.getLearner().getId());
         response.setLearnerName(request.getLearner().getName());
-
         response.setTeacherId(request.getTeacher().getId());
         response.setTeacherName(request.getTeacher().getName());
-
         response.setSkillId(request.getSkill().getId());
         response.setSkillName(request.getSkill().getName());
-
         response.setMessage(request.getMessage());
         response.setStatus(request.getStatus());
         response.setCreatedAt(request.getCreatedAt());
@@ -48,91 +41,69 @@ public class LearningRequestController {
         return response;
     }
 
-    // Create request
     @PostMapping
-    public ResponseEntity<?> createRequest(
-            @RequestBody LearningRequestDTO dto) {
+    public ResponseEntity<LearningRequestResponse> createRequest(
+            @RequestBody LearningRequestDTO dto,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        try {
-            LearningRequest request =
-                    requestService.createRequest(dto);
+        LearningRequest request =
+                requestService.createRequest(dto, userDetails.getUsername());
 
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(convertToResponse(request));
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(convertToResponse(request));
     }
 
-    // Get learner requests
     @GetMapping("/learner/{learnerId}")
-    public ResponseEntity<?> getLearnerRequests(
-            @PathVariable("learnerId") Long learnerId) {
+    public ResponseEntity<List<LearningRequestResponse>> getLearnerRequests(
+            @PathVariable Long learnerId,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        try {
-            List<LearningRequestResponse> response =
-                    requestService.getLearnerRequests(learnerId)
-                    .stream()
-                    .map(this::convertToResponse)
-                    .toList();
+        List<LearningRequestResponse> response =
+                requestService.getLearnerRequests(
+                        learnerId, userDetails.getUsername())
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
 
-            return ResponseEntity.ok(response);
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        return ResponseEntity.ok(response);
     }
 
-    // Get teacher requests
     @GetMapping("/teacher/{teacherId}")
-    public ResponseEntity<?> getTeacherRequests(
-            @PathVariable("teacherId") Long teacherId) {
+    public ResponseEntity<List<LearningRequestResponse>> getTeacherRequests(
+            @PathVariable Long teacherId,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        try {
-            List<LearningRequestResponse> response =
-                    requestService.getTeacherRequests(teacherId)
-                    .stream()
-                    .map(this::convertToResponse)
-                    .toList();
+        List<LearningRequestResponse> response =
+                requestService.getTeacherRequests(
+                        teacherId, userDetails.getUsername())
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
 
-            return ResponseEntity.ok(response);
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        return ResponseEntity.ok(response);
     }
 
-    // Get request by ID
     @GetMapping("/{id}")
-    public ResponseEntity<?> getRequestById(
-            @PathVariable("id") Long id) {
+    public ResponseEntity<LearningRequestResponse> getRequestById(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        try {
-            LearningRequest request =
-                    requestService.getRequestById(id);
+        LearningRequest request =
+                requestService.getRequestById(id, userDetails.getUsername());
 
-            return ResponseEntity.ok(convertToResponse(request));
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        return ResponseEntity.ok(convertToResponse(request));
     }
 
-    // Accept or reject request
     @PutMapping("/{id}/status")
-    public ResponseEntity<?> updateStatus(
-            @PathVariable("id") Long id,
-            @RequestParam("status") String status) {
+    public ResponseEntity<LearningRequestResponse> updateStatus(
+            @PathVariable Long id,
+            @RequestParam String status,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        try {
-            LearningRequest request =
-                    requestService.updateStatus(id, status.toUpperCase());
+        LearningRequest request =
+                requestService.updateStatus(
+                        id, status, userDetails.getUsername());
 
-            return ResponseEntity.ok(convertToResponse(request));
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        return ResponseEntity.ok(convertToResponse(request));
     }
 }
