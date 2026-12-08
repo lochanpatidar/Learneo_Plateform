@@ -25,22 +25,15 @@ public class UserController {
         try {
             User savedUser = userService.registerUser(user);
             savedUser.setPassword(null);
-
-            return ResponseEntity
-                    .status(HttpStatus.CREATED)
-                    .body(savedUser);
-
+            return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
         } catch (RuntimeException e) {
-            return ResponseEntity
-                    .status(HttpStatus.BAD_REQUEST)
-                    .body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
 
     // User Login API
     @PostMapping("/login")
-    public ResponseEntity<?> loginUser(
-            @RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<?> loginUser(@RequestBody LoginRequest loginRequest) {
         try {
             User user = userService.loginUser(
                     loginRequest.getEmail(),
@@ -48,14 +41,42 @@ public class UserController {
             );
 
             user.setPassword(null);
-
-            return ResponseEntity
-                    .ok(user);
+            return ResponseEntity.ok(user);
 
         } catch (RuntimeException e) {
-            return ResponseEntity
-                    .status(HttpStatus.UNAUTHORIZED)
-                    .body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+        }
+    }
+
+    // View User Profile API
+    @GetMapping("/profile/{id}")
+    public ResponseEntity<?> getUserProfile(@PathVariable("id") Long id) {
+        try {
+            User user = userService.getUserProfile(id);
+            user.setPassword(null);
+            return ResponseEntity.ok(user);
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+    }
+
+    // Update User Profile API
+    @PutMapping("/profile/{id}")
+    public ResponseEntity<?> updateUserProfile(
+            @PathVariable("id") Long id,
+            @RequestBody User updatedUser) {
+
+        try {
+            User user = userService.updateUserProfile(id, updatedUser);
+
+            // Hide password
+            user.setPassword(null);
+
+            return ResponseEntity.ok(user);
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
     }
 }

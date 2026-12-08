@@ -15,7 +15,6 @@ public class UserService {
 
     public UserService(UserRepository userRepository,
                        PasswordEncoder passwordEncoder) {
-
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -48,5 +47,34 @@ public class UserService {
         }
 
         return user;
+    }
+
+    // Get user profile by ID
+    public User getUserProfile(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found!"));
+    }
+
+    // Update user profile
+    public User updateUserProfile(Long id, User updatedUser) {
+
+        // Find existing user
+        User existingUser = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found!"));
+
+        // Update name
+        existingUser.setName(updatedUser.getName());
+
+        // Update bio
+        existingUser.setBio(updatedUser.getBio());
+
+        // Update phone
+        existingUser.setPhone(updatedUser.getPhone());
+
+        // Update profile photo
+        existingUser.setProfilePhoto(updatedUser.getProfilePhoto());
+
+        // Save updated profile
+        return userRepository.save(existingUser);
     }
 }
