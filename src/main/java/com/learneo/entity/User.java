@@ -27,13 +27,18 @@ public class User {
 
     private String phone;
 
+    @Column(length = 20, nullable = false)
+    private String role = "USER";
+
+    @Column(nullable = false)
+    private Boolean active = true;
+
     private LocalDateTime createdAt;
 
-    // Default Constructor
     public User() {
     }
 
-    // Getters and Setters
+    // ID
     public Long getId() {
         return id;
     }
@@ -42,6 +47,7 @@ public class User {
         this.id = id;
     }
 
+    // Name
     public String getName() {
         return name;
     }
@@ -50,6 +56,7 @@ public class User {
         this.name = name;
     }
 
+    // Email
     public String getEmail() {
         return email;
     }
@@ -58,6 +65,7 @@ public class User {
         this.email = email;
     }
 
+    // Password
     public String getPassword() {
         return password;
     }
@@ -66,6 +74,7 @@ public class User {
         this.password = password;
     }
 
+    // Profile Photo
     public String getProfilePhoto() {
         return profilePhoto;
     }
@@ -74,6 +83,7 @@ public class User {
         this.profilePhoto = profilePhoto;
     }
 
+    // Bio
     public String getBio() {
         return bio;
     }
@@ -82,6 +92,7 @@ public class User {
         this.bio = bio;
     }
 
+    // Phone
     public String getPhone() {
         return phone;
     }
@@ -90,6 +101,25 @@ public class User {
         this.phone = phone;
     }
 
+    // Role
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    // Active Status
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
+
+    // Created At
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -98,8 +128,18 @@ public class User {
         this.createdAt = createdAt;
     }
 
+    // Before Save
     @PrePersist
     public void onCreate() {
+
         createdAt = LocalDateTime.now();
+
+        if (role == null || role.isBlank()) {
+            role = "USER";
+        }
+
+        if (active == null) {
+            active = true;
+        }
     }
 }

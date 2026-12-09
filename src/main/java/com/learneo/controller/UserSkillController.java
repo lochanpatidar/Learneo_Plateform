@@ -22,11 +22,10 @@ public class UserSkillController {
         this.userSkillService = userSkillService;
     }
 
-    // Add skill - supports old query parameter and new JSON body
     @PostMapping("/{userId}/{skillId}")
     public ResponseEntity<?> addUserSkill(
-            @PathVariable Long userId,
-            @PathVariable Long skillId,
+            @PathVariable("userId") Long userId,
+            @PathVariable("skillId") Long skillId,
             @RequestParam(value = "type", required = false) String skillType,
             @RequestBody(required = false) UserSkillRequest request) {
 
@@ -50,10 +49,9 @@ public class UserSkillController {
         }
     }
 
-    // Get all skills
     @GetMapping("/{userId}")
     public ResponseEntity<?> getUserSkills(
-            @PathVariable Long userId) {
+            @PathVariable("userId") Long userId) {
 
         try {
             List<UserSkillResponse> response =
@@ -70,10 +68,9 @@ public class UserSkillController {
         }
     }
 
-    // Get skills by type
     @GetMapping("/{userId}/type")
     public ResponseEntity<?> getUserSkillsByType(
-            @PathVariable Long userId,
+            @PathVariable("userId") Long userId,
             @RequestParam("type") String skillType) {
 
         try {
@@ -90,28 +87,25 @@ public class UserSkillController {
         }
     }
 
-    // Update skill details
     @PutMapping("/{id}")
     public ResponseEntity<?> updateUserSkill(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody UserSkillRequest request) {
 
         try {
             UserSkill updated =
                     userSkillService.updateUserSkill(id, request);
 
-            return ResponseEntity.ok(
-                    new UserSkillResponse(updated));
+            return ResponseEntity.ok(new UserSkillResponse(updated));
 
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    // Delete skill
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUserSkill(
-            @PathVariable Long id) {
+            @PathVariable("id") Long id) {
 
         try {
             userSkillService.deleteUserSkill(id);
