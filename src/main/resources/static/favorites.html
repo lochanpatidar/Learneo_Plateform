@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | Favorites</title>
+    <link rel="stylesheet" href="css/learneo-pages.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">L</div>
+            <span>Learneo</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav">
+            <a href="dashboard.html"><span class="ico">⌂</span> Dashboard</a>
+            <a href="explore-teachers.html"><span class="ico">⌕</span> Explore Teachers</a>
+            <a href="find-learners.html"><span class="ico">♙</span> Find Learners</a>
+            <a href="my-learning.html"><span class="ico">▣</span> My Learning</a>
+            <a href="my-teaching.html"><span class="ico">◈</span> My Teaching</a>
+            <a href="requests.html"><span class="ico">⇄</span> Requests & Offers</a>
+            <a href="messages.html"><span class="ico">▤</span> Messages</a>
+            <a href="sessions.html"><span class="ico">▦</span> Sessions</a>
+        </nav>
+
+        <div class="nav-label">PERSONAL</div>
+        <nav class="nav">
+            <a href="favorites.html" class="active"><span class="ico">♡</span> Favorites</a>
+            <a href="notifications.html"><span class="ico">♧</span> Notifications</a>
+            <a href="wallet.html"><span class="ico">▤</span> Wallet & Earnings</a>
+            <a href="profile.html"><span class="ico">◉</span> My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="brand-mark">?</div>
+            <div>
+                <strong>Need help?</strong>
+                <p>Visit our support center</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="menuBtn">☰</button>
+            <div class="crumb">Personal / <strong>Favorites</strong></div>
+            <div class="top-actions">
+                <button class="icon-btn" onclick="location.href='notifications.html'">♧</button>
+                <div class="avatar">LP</div>
+            </div>
+        </header>
+
+        <section class="page-head">
+            <div>
+                <div class="eyebrow">YOUR PERSONAL COLLECTION</div>
+                <h1>My Favorites <span style="color:#e85b87">♥</span></h1>
+                <p class="sub">Keep your favorite teachers and learners in one place.</p>
+            </div>
+            <button class="btn" onclick="location.href='explore-teachers.html'">Explore Teachers →</button>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Saved Teachers</span>
+                    <span class="stat-icon">♙</span>
+                </div>
+                <h2>04</h2>
+                <p>Your favorite teachers</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Saved Learners</span>
+                    <span class="stat-icon">♡</span>
+                </div>
+                <h2>02</h2>
+                <p>Your favorite learners</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Total Favorites</span>
+                    <span class="stat-icon">★</span>
+                </div>
+                <h2>06</h2>
+                <p>People saved by you</p>
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <div>
+                    <h2>Saved People</h2>
+                    <p class="sub">Your bookmarked connections.</p>
+                </div>
+            </div>
+
+            <div class="item-top" style="margin-bottom:20px; flex-wrap:wrap">
+                <button class="btn" data-filter="all">All Favorites</button>
+                <button class="btn light" data-filter="teacher">Teachers</button>
+                <button class="btn light" data-filter="learner">Learners</button>
+            </div>
+
+            <div class="cards" id="favoriteList">
+
+                <div class="item-card favorite-card" data-type="teacher">
+                    <div class="item-top">
+                        <div class="person">
+                            <div class="avatar">AS</div>
+                            <div>
+                                <strong>Arjun Sharma</strong>
+                                <p>Java Developer & Mentor</p>
+                            </div>
+                        </div>
+                        <button class="icon-btn remove-favorite" title="Remove favorite">♥</button>
+                    </div>
+                    <h3>Java Programming</h3>
+                    <p>Specializes in Core Java, DSA and Spring Boot.</p>
+                    <div class="item-top">
+                        <span class="tag green">Teacher</span>
+                        <strong>★ 4.9</strong>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="profile">View Profile</button>
+                        <button class="btn light" data-action="request">Send Request</button>
+                    </div>
+                </div>
+
+                <div class="item-card favorite-card" data-type="teacher">
+                    <div class="item-top">
+                        <div class="person">
+                            <div class="avatar">PM</div>
+                            <div>
+                                <strong>Priya Mehta</strong>
+                                <p>UI/UX Designer</p>
+                            </div>
+                        </div>
+                        <button class="icon-btn remove-favorite" title="Remove favorite">♥</button>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <p>Figma, wireframing and user experience design.</p>
+                    <div class="item-top">
+                        <span class="tag green">Teacher</span>
+                        <strong>★ 4.8</strong>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="profile">View Profile</button>
+                        <button class="btn light" data-action="request">Send Request</button>
+                    </div>
+                </div>
+
+                <div class="item-card favorite-card" data-type="teacher">
+                    <div class="item-top">
+                        <div class="person">
+                            <div class="avatar">RK</div>
+                            <div>
+                                <strong>Rohit Kumar</strong>
+                                <p>Full Stack Developer</p>
+                            </div>
+                        </div>
+                        <button class="icon-btn remove-favorite" title="Remove favorite">♥</button>
+                    </div>
+                    <h3>Spring Boot</h3>
+                    <p>Backend APIs, Java and database development.</p>
+                    <div class="item-top">
+                        <span class="tag green">Teacher</span>
+                        <strong>★ 4.7</strong>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="profile">View Profile</button>
+                        <button class="btn light" data-action="request">Send Request</button>
+                    </div>
+                </div>
+
+                <div class="item-card favorite-card" data-type="learner">
+                    <div class="item-top">
+                        <div class="person">
+                            <div class="avatar">NK</div>
+                            <div>
+                                <strong>Neha Kapoor</strong>
+                                <p>Computer Science Student</p>
+                            </div>
+                        </div>
+                        <button class="icon-btn remove-favorite" title="Remove favorite">♥</button>
+                    </div>
+                    <h3>Learning Java</h3>
+                    <p>Interested in Java programming and DSA.</p>
+                    <div class="item-top">
+                        <span class="tag amber">Learner</span>
+                        <strong>Beginner</strong>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="profile">View Profile</button>
+                        <button class="btn light" data-action="message">Message</button>
+                    </div>
+                </div>
+
+                <div class="item-card favorite-card" data-type="learner">
+                    <div class="item-top">
+                        <div class="person">
+                            <div class="avatar">AS</div>
+                            <div>
+                                <strong>Aman Singh</strong>
+                                <p>Web Development Learner</p>
+                            </div>
+                        </div>
+                        <button class="icon-btn remove-favorite" title="Remove favorite">♥</button>
+                    </div>
+                    <h3>HTML & CSS</h3>
+                    <p>Interested in responsive website development.</p>
+                    <div class="item-top">
+                        <span class="tag amber">Learner</span>
+                        <strong>Beginner</strong>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="profile">View Profile</button>
+                        <button class="btn light" data-action="message">Message</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="emptyMessage" class="sub" style="display:none;text-align:center;padding:30px">
+                No favorites found.
+            </p>
+
+        </section>
+
+        <div id="toast" class="toast"></div>
+
+    </main>
+</div>
+
+<script src="js/favorites.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Learners | Learneo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/find-learners.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand"><span class="brand-icon">L</span><span>Learneo<span class="brand-dot">.</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-link"><span>⌂</span> Dashboard</a>
+        <a href="explore-teachers.html" class="nav-link"><span>♧</span> Explore Teachers</a>
+        <a href="find-learners.html" class="nav-link active"><span>♙</span> Find Learners</a>
+        <a href="my-learning.html" class="nav-link"><span>▣</span> My Learning</a>
+        <a href="my-teaching.html" class="nav-link"><span>◈</span> My Teaching</a>
+    </nav>
+    <div class="side-label">COMMUNICATION</div>
+    <nav class="nav-menu">
+        <a href="requests.html" class="nav-link"><span>↗</span> Requests</a>
+        <a href="messages.html" class="nav-link"><span>▤</span> Messages</a>
+        <a href="sessions.html" class="nav-link"><span>◷</span> Sessions</a>
+    </nav>
+    <div class="side-label">PERSONAL</div>
+    <nav class="nav-menu">
+        <a href="favorites.html" class="nav-link"><span>♡</span> Favorites</a>
+        <a href="notifications.html" class="nav-link"><span>♧</span> Notifications</a>
+        <a href="profile.html" class="nav-link"><span>♙</span> My Profile</a>
+        <a href="wallet.html" class="nav-link"><span>▤</span> Wallet</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Grow together</strong><p>Find people who are on the same learning journey.</p><a href="messages.html">Get support →</a></div>
+        <button class="logout-btn" id="logoutBtn">↪ &nbsp; Log out</button>
+    </div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="breadcrumb">Workspace <span>/</span> <strong>Find Learners</strong></div>
+    <div class="top-actions">
+        <a href="notifications.html" class="top-icon">♧</a>
+        <a href="profile.html" class="user-profile"><div class="user-avatar" id="userAvatar">L</div><div><strong id="userName">Learner</strong><small>My account</small></div><span>⌄</span></a>
+    </div>
+</header>
+
+<section class="page-content">
+    <div class="welcome-row">
+        <div>
+            <div class="eyebrow"><span></span> SHARE KNOWLEDGE & GROW</div>
+            <h1>Meet learners. <span>Share knowledge.</span></h1>
+            <p class="subtitle">Connect with curious minds, exchange skills and grow together.</p>
+        </div>
+        <div class="hero-art"><div class="hero-circle">♧</div><span class="float-tag tag-one">Connect</span><span class="float-tag tag-two">Collaborate</span></div>
+    </div>
+
+    <section class="search-panel">
+        <div class="search-input-wrap"><span class="search-icon">⌕</span><input type="text" id="searchInput" placeholder="Search learners, skills or interests..."></div>
+        <button class="search-btn" id="searchBtn">Find learners <span>→</span></button>
+    </section>
+
+    <section class="category-section">
+        <div class="section-heading"><div><h2>Explore interests</h2><p>Discover learners across different fields</p></div></div>
+        <div class="category-list" id="categoryList">
+            <button class="category-chip selected" data-category="All">✦ All interests</button>
+            <button class="category-chip" data-category="Programming">⌘ Programming</button>
+            <button class="category-chip" data-category="Design">◈ Design</button>
+            <button class="category-chip" data-category="Business">▣ Business</button>
+            <button class="category-chip" data-category="Languages">文 Languages</button>
+            <button class="category-chip" data-category="Marketing">↗ Marketing</button>
+            <button class="category-chip" data-category="Other">✧ Other</button>
+        </div>
+    </section>
+
+    <section class="learners-section">
+        <div class="learners-heading">
+            <div><h2>People to connect with</h2><p id="resultCount">Discover learners with similar interests.</p></div>
+            <div class="sort-wrap"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="recommended">Recommended</option><option value="newest">Name: A to Z</option><option value="experience">Learning experience</option></select></div>
+        </div>
+
+        <div class="filter-layout">
+            <aside class="filter-panel">
+                <div class="filter-title"><strong>Filters</strong><button id="clearFilters">Clear all</button></div>
+                <div class="filter-group">
+                    <h3>Learning level</h3>
+                    <label><input type="checkbox" name="level" value="Beginner"> Beginner</label>
+                    <label><input type="checkbox" name="level" value="Intermediate"> Intermediate</label>
+                    <label><input type="checkbox" name="level" value="Advanced"> Advanced</label>
+                </div>
+                <div class="filter-divider"></div>
+                <div class="filter-group">
+                    <h3>Learning goals</h3>
+                    <label><input type="checkbox" name="goal" value="Career Growth"> Career Growth</label>
+                    <label><input type="checkbox" name="goal" value="Academic"> Academic</label>
+                    <label><input type="checkbox" name="goal" value="Personal Growth"> Personal Growth</label>
+                    <label><input type="checkbox" name="goal" value="Projects"> Projects</label>
+                </div>
+            </aside>
+            <div class="learner-grid" id="learnerGrid"></div>
+        </div>
+    </section>
+
+    <footer class="page-footer">© 2026 Learneo. Learn together, grow together.</footer>
+</section>
+</main>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<script src="js/find-learners.js"></script>
+</body>
+</html>

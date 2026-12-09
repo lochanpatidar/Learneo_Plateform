@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="logo sidebar-logo">
+            <span class="logo-icon">L</span>
+            <span>Learneo<span class="logo-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="side-link active">
+                <span>⌂</span> Overview
+            </a>
+            <a href="explore-teachers.html" class="side-link">
+                <span>⌕</span> Explore Teachers
+            </a>
+			<a href="explore-skills.html" class="side-link">
+			    <span>✦</span> Explore Skills
+			</a>
+            <a href="find-learners.html" class="side-link">
+                <span>♧</span> Find Learners
+            </a>
+
+            <div class="sidebar-label nav-spacer">MY LEARNING</div>
+
+            <a href="my-learning.html" class="side-link">
+                <span>▤</span> My Learning
+            </a>
+            <a href="my-teaching.html" class="side-link">
+                <span>✦</span> My Teaching
+            </a>
+            <a href="requests.html" class="side-link">
+                <span>⇄</span> Requests & Offers
+            </a>
+            <a href="sessions.html" class="side-link">
+                <span>▣</span> My Sessions
+            </a>
+
+            <div class="sidebar-label nav-spacer">COMMUNITY</div>
+
+            <a href="messages.html" class="side-link">
+                <span>▱</span> Messages
+            </a>
+            <a href="favorites.html" class="side-link">
+                <span>♡</span> Favorites
+            </a>
+            <a href="notifications.html" class="side-link">
+                <span>♧</span> Notifications
+            </a>
+
+            <div class="sidebar-label nav-spacer">ACCOUNT</div>
+
+            <a href="profile.html" class="side-link">
+                <span>◎</span> My Profile
+            </a>
+            <a href="wallet.html" class="side-link">
+                <span>◈</span> My Wallet
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <strong>Need some help?</strong>
+                <p>We're here to support your learning journey.</p>
+                <a href="mailto:support@learneo.com">Contact support →</a>
+            </div>
+
+            <a href="login.html" class="side-link logout-link" id="logoutButton">
+                <span>↪</span> Log out
+            </a>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <span class="breadcrumb">Workspace /</span>
+                    <strong>Overview</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <label class="global-search">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch" placeholder="Search skills, people...">
+                    <kbd>/</kbd>
+                </label>
+
+                <a href="notifications.html" class="top-icon" title="Notifications">♧</a>
+
+                <a href="profile.html" class="user-menu">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <strong id="userName">Welcome</strong>
+                        <small>My Account</small>
+                    </div>
+                    <span>⌄</span>
+                </a>
+            </div>
+        </header>
+
+
+        <div class="dashboard-container">
+
+            <section class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="welcome-tag">YOUR PERSONAL LEARNING SPACE</span>
+                    <h1>Welcome back, <span id="welcomeName">Learner!</span></h1>
+                    <p>Every new skill opens a new possibility. What would you like to explore today?</p>
+
+                    <div class="welcome-actions">
+                        <a href="explore-teachers.html" class="welcome-primary">
+                            Find a Teacher <span>→</span>
+                        </a>
+                        <a href="my-teaching.html" class="welcome-secondary">
+                            Share Your Skills
+                        </a>
+                    </div>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="welcome-orbit orbit-one"></div>
+                    <div class="welcome-orbit orbit-two"></div>
+                    <div class="welcome-book">✦</div>
+                    <span class="welcome-spark spark-one">✧</span>
+                    <span class="welcome-spark spark-two">✦</span>
+                </div>
+            </section>
+
+
+            <section class="stats-grid">
+
+                <a href="my-learning.html" class="stat-card">
+                    <div class="stat-top">
+                        <span>Learning Interests</span>
+                        <span class="stat-icon purple-stat">▤</span>
+                    </div>
+                    <strong id="learningCount">—</strong>
+                    <small>Skills you want to learn</small>
+                </a>
+
+                <a href="my-teaching.html" class="stat-card">
+                    <div class="stat-top">
+                        <span>Teaching Skills</span>
+                        <span class="stat-icon orange-stat">✦</span>
+                    </div>
+                    <strong id="teachingCount">—</strong>
+                    <small>Skills you can teach</small>
+                </a>
+
+                <a href="requests.html" class="stat-card">
+                    <div class="stat-top">
+                        <span>My Requests</span>
+                        <span class="stat-icon green-stat">⇄</span>
+                    </div>
+                    <strong>—</strong>
+                    <small>Request information</small>
+                </a>
+
+                <a href="sessions.html" class="stat-card">
+                    <div class="stat-top">
+                        <span>My Sessions</span>
+                        <span class="stat-icon blue-stat">▣</span>
+                    </div>
+                    <strong>—</strong>
+                    <small>Session information</small>
+                </a>
+
+            </section>
+
+
+            <section class="dashboard-section">
+
+                <div class="section-title-row">
+                    <div>
+                        <span class="dashboard-eyebrow">DISCOVER SOMETHING NEW</span>
+                        <h2>Explore by category</h2>
+                        <p>Find a skill that matches your curiosity.</p>
+                    </div>
+                    <a href="explore-teachers.html" class="dashboard-link">Explore teachers ↗</a>
+                </div>
+
+                <div class="dashboard-category-grid">
+
+                    <a href="explore-teachers.html?category=Technology" class="dashboard-category">
+                        <div class="dash-category-icon purple-stat">⌘</div>
+                        <div>
+                            <strong>Technology</strong>
+                            <small>Programming, AI, Web Development</small>
+                        </div>
+                        <span>↗</span>
+                    </a>
+
+                    <a href="explore-teachers.html?category=Design" class="dashboard-category">
+                        <div class="dash-category-icon orange-stat">✎</div>
+                        <div>
+                            <strong>Design</strong>
+                            <small>UI/UX, Graphics, Illustration</small>
+                        </div>
+                        <span>↗</span>
+                    </a>
+
+                    <a href="explore-teachers.html?category=Business" class="dashboard-category">
+                        <div class="dash-category-icon green-stat">◈</div>
+                        <div>
+                            <strong>Business</strong>
+                            <small>Marketing, Finance, Management</small>
+                        </div>
+                        <span>↗</span>
+                    </a>
+
+                    <a href="explore-teachers.html?category=Languages" class="dashboard-category">
+                        <div class="dash-category-icon pink-stat">文</div>
+                        <div>
+                            <strong>Languages</strong>
+                            <small>English, Communication, Writing</small>
+                        </div>
+                        <span>↗</span>
+                    </a>
+
+                    <a href="explore-teachers.html?category=Creative" class="dashboard-category">
+                        <div class="dash-category-icon blue-stat">♫</div>
+                        <div>
+                            <strong>Creative Arts</strong>
+                            <small>Music, Photography, Drawing</small>
+                        </div>
+                        <span>↗</span>
+                    </a>
+
+                    <a href="explore-teachers.html?category=Personal Growth" class="dashboard-category">
+                        <div class="dash-category-icon yellow-stat">✧</div>
+                        <div>
+                            <strong>Personal Growth</strong>
+                            <small>Leadership, Productivity, Speaking</small>
+                        </div>
+                        <span>↗</span>
+                    </a>
+
+                </div>
+            </section>
+
+
+            <section class="dashboard-lower-grid">
+
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="dashboard-eyebrow">YOUR SKILL JOURNEY</span>
+                            <h2>My Skills</h2>
+                        </div>
+                        <a href="profile.html">View all ↗</a>
+                    </div>
+
+                    <div class="skill-overview">
+                        <div class="skill-overview-icon purple-stat">▤</div>
+                        <div>
+                            <strong>Learning Interests</strong>
+                            <p id="learningSummary">Your learning skills will appear here.</p>
+                        </div>
+                        <a href="my-learning.html">→</a>
+                    </div>
+
+                    <div class="skill-overview">
+                        <div class="skill-overview-icon orange-stat">✦</div>
+                        <div>
+                            <strong>Teaching Skills</strong>
+                            <p id="teachingSummary">Your teaching skills will appear here.</p>
+                        </div>
+                        <a href="my-teaching.html">→</a>
+                    </div>
+
+                    <div class="panel-footer">
+                        <a href="my-learning.html">Manage My Learning</a>
+                        <a href="my-teaching.html">Manage My Teaching</a>
+                    </div>
+                </div>
+
+
+                <div class="dashboard-panel quick-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="dashboard-eyebrow">GET STARTED</span>
+                            <h2>Quick Actions</h2>
+                        </div>
+                    </div>
+
+                    <a href="explore-teachers.html" class="quick-action">
+                        <span class="quick-action-icon purple-stat">⌕</span>
+                        <span>
+                            <strong>Find a Teacher</strong>
+                            <small>Learn from skilled people</small>
+                        </span>
+                        <b>→</b>
+                    </a>
+
+                    <a href="my-teaching.html" class="quick-action">
+                        <span class="quick-action-icon orange-stat">✦</span>
+                        <span>
+                            <strong>Offer a Skill</strong>
+                            <small>Share your knowledge</small>
+                        </span>
+                        <b>→</b>
+                    </a>
+
+                    <a href="requests.html" class="quick-action">
+                        <span class="quick-action-icon green-stat">⇄</span>
+                        <span>
+                            <strong>View Requests</strong>
+                            <small>Manage your connections</small>
+                        </span>
+                        <b>→</b>
+                    </a>
+
+                    <a href="messages.html" class="quick-action">
+                        <span class="quick-action-icon blue-stat">▱</span>
+                        <span>
+                            <strong>Open Messages</strong>
+                            <small>Connect with the community</small>
+                        </span>
+                        <b>→</b>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <span>© 2026 Learneo</span>
+                <span>Teach What You Know. Learn What You Need.</span>
+                <a href="index.html">Visit Homepage ↗</a>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

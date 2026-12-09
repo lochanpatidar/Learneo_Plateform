@@ -4,959 +4,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learneo | Explore Skills</title>
+<title>Explore Skills | Learneo</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/learneo-pages.css">
 
 <style>
-:root {
-    --navy: #101a35;
-    --blue: #4169e1;
-    --blue-dark: #294fc2;
-    --light-blue: #edf2ff;
-    --purple: #8065df;
-    --text: #65708a;
-    --white: #ffffff;
-    --border: #edf0f6;
-    --bg: #f7f8fc;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--navy);
-}
-
-button, input, select {
-    font-family: inherit;
-}
-
-.layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 250px;
-    background: var(--navy);
-    color: white;
-    padding: 28px 18px;
-    position: fixed;
-    height: 100vh;
-    left: 0;
-    top: 0;
-}
-
-.logo {
-    font-family: 'Manrope', sans-serif;
-    font-size: 27px;
-    font-weight: 800;
-    padding: 0 14px 35px;
-}
-
-.logo span {
-    color: #7894ff;
-}
-
-.menu-label {
-    font-size: 11px;
-    color: #8995b1;
-    letter-spacing: 1.5px;
-    padding: 12px 14px;
-    font-weight: 700;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 14px;
-    border-radius: 10px;
-    color: #c1c9dc;
-    text-decoration: none;
-    font-size: 14px;
-    margin-bottom: 7px;
-    transition: .25s;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    background: #293b67;
-    color: white;
-}
-
-.nav-link.active {
-    border-left: 3px solid #7894ff;
-}
-
-.sidebar-bottom {
-    position: absolute;
-    bottom: 25px;
-    left: 18px;
-    right: 18px;
-}
-
-.logout {
-    border: 0;
-    background: transparent;
-    color: #c1c9dc;
-    cursor: pointer;
-    font-size: 14px;
-    padding: 13px;
-}
-
-/* MAIN */
-
-.main {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    padding: 32px 42px;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
-
-.breadcrumb {
-    font-size: 13px;
-    color: var(--text);
-}
-
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--light-blue);
-    color: var(--blue);
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-}
-
-/* HEADING */
-
-.heading {
-    margin-bottom: 28px;
-}
-
-.heading h1 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 9px;
-}
-
-.heading p {
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-/* HERO */
-
-.hero {
-    background: linear-gradient(115deg, #233e87, #6856c9);
-    color: white;
-    padding: 30px 34px;
-    border-radius: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    gap: 20px;
-}
-
-.hero h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 23px;
-    margin-bottom: 9px;
-}
-
-.hero p {
-    font-size: 14px;
-    color: #e0e5ff;
-    line-height: 1.6;
-}
-
-.hero-icon {
-    font-size: 65px;
-    opacity: .9;
-}
-
-/* SEARCH */
-
-.search-row {
-    display: flex;
-    gap: 13px;
-    margin-bottom: 25px;
-}
-
-.search-box {
-    flex: 1;
-    position: relative;
-}
-
-.search-box input {
-    width: 100%;
-    height: 52px;
-    border: 1px solid var(--border);
-    background: white;
-    border-radius: 12px;
-    padding: 0 18px 0 48px;
-    outline: none;
-    font-size: 14px;
-}
-
-.search-box input:focus {
-    border-color: var(--blue);
-}
-
-.search-icon {
-    position: absolute;
-    left: 17px;
-    top: 16px;
-}
-
-.add-btn {
-    border: 0;
-    background: var(--blue);
-    color: white;
-    padding: 0 23px;
-    border-radius: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.add-btn:hover {
-    background: var(--blue-dark);
-    transform: translateY(-2px);
-}
-
-/* FILTERS */
-
-.filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 28px;
-}
-
-.filter {
-    border: 1px solid var(--border);
-    background: white;
-    padding: 10px 18px;
-    border-radius: 30px;
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.filter.active {
-    background: var(--light-blue);
-    border-color: #c9d5ff;
-    color: var(--blue);
-}
-
-/* SECTION */
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 19px;
-}
-
-.section-heading h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-}
-
-.result-count {
-    color: var(--text);
-    font-size: 13px;
-}
-
-/* SKILL CARDS */
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 19px;
-}
-
-.skill-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 22px;
-    transition: .25s;
-}
-
-.skill-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(20, 35, 75, .07);
-}
-
-.skill-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-    background: var(--light-blue);
-    margin-bottom: 17px;
-}
-
-.skill-card h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 17px;
-    margin-bottom: 7px;
-}
-
-.skill-category {
-    font-size: 12px;
-    color: var(--purple);
-    font-weight: 700;
-    margin-bottom: 14px;
-}
-
-.skill-description {
-    color: var(--text);
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 42px;
-    margin-bottom: 17px;
-}
-
-.card-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--border);
-    padding-top: 15px;
-    gap: 8px;
-}
-
-.skill-type {
-    font-size: 11px;
-    color: var(--text);
-}
-
-.learn-btn {
-    border: 0;
-    background: var(--light-blue);
-    color: var(--blue);
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.learn-btn:hover {
-    background: var(--blue);
-    color: white;
-}
-
-.empty-state {
-    grid-column: 1 / -1;
-    background: white;
-    padding: 45px 20px;
-    border-radius: 15px;
-    text-align: center;
-    color: var(--text);
-}
-
-.empty-state h3 {
-    color: var(--navy);
-    margin-bottom: 8px;
-}
-
-/* MODAL */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(10, 20, 45, .55);
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-}
-
-.modal.show {
-    display: flex;
-}
-
-.modal-content {
-    background: white;
-    width: 100%;
-    max-width: 440px;
-    padding: 30px;
-    border-radius: 17px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.15);
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 24px;
-}
-
-.modal-header h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 21px;
-}
-
-.close-btn {
-    border: 0;
-    background: transparent;
-    font-size: 24px;
-    cursor: pointer;
-    color: var(--text);
-}
-
-.form-group {
-    margin-bottom: 17px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group select {
-    width: 100%;
-    height: 46px;
-    padding: 0 13px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    outline: none;
-    background: white;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-    border-color: var(--blue);
-}
-
-.submit-btn {
-    width: 100%;
-    height: 48px;
-    border: 0;
-    border-radius: 9px;
-    background: var(--blue);
-    color: white;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.message {
-    font-size: 13px;
-    margin-top: 12px;
-    text-align: center;
-    color: var(--text);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1100px) {
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media(max-width:750px) {
-    .sidebar {
-        width: 70px;
-        padding: 22px 8px;
-    }
-
-    .logo {
-        font-size: 19px;
-        padding: 5px 8px 30px;
-    }
-
-    .logo-text,
-    .menu-label,
-    .nav-text,
-    .sidebar-bottom {
-        display: none;
-    }
-
-    .nav-link {
-        justify-content: center;
-        padding: 14px 5px;
-        font-size: 19px;
-    }
-
-    .main {
-        margin-left: 70px;
-        width: calc(100% - 70px);
-        padding: 25px 18px;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 24px;
-    }
-
-    .hero-icon {
-        display: none;
-    }
-
-    .heading h1 {
-        font-size: 25px;
-    }
-}
-
-@media(max-width:480px) {
-    .search-row {
-        flex-direction: column;
-    }
-
-    .add-btn {
-        height: 47px;
-    }
-
-    .topbar {
-        align-items: flex-start;
-    }
-}
+.explore-container{max-width:1250px;margin:auto;padding:35px 24px}
+.explore-hero{padding:35px;border-radius:22px;background:linear-gradient(120deg,#171c3b,#5144a5);color:white;margin-bottom:28px}
+.explore-hero h1{font-size:32px;margin-bottom:10px}
+.explore-hero p{color:#e2e0ff}
+.explore-controls{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:25px}
+.explore-controls input,.explore-controls select{padding:13px 15px;border:1px solid #ddd;border-radius:10px;min-width:190px;flex:1;background:white}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
+.skill-card{background:white;border:1px solid #ececf2;border-radius:17px;padding:22px;box-shadow:0 5px 20px rgba(20,20,50,.04);transition:.2s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,20,50,.09)}
+.skill-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#f0edff;font-size:24px;margin-bottom:16px}
+.skill-card h3{margin-bottom:8px;color:#20213d}
+.skill-card p{color:#77788b;font-size:14px;min-height:40px}
+.skill-actions{display:flex;gap:9px;margin-top:18px}
+.skill-actions button{flex:1;border:none;padding:11px 8px;border-radius:9px;cursor:pointer;font-weight:600}
+.learn-btn{background:#eeeaff;color:#5144a5}
+.teach-btn{background:#5144a5;color:white}
+.skill-actions button:hover{opacity:.85}
+.empty-state{grid-column:1/-1;text-align:center;padding:45px 15px;color:#77788b;background:white;border-radius:16px}
+.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(10,10,30,.6);align-items:center;justify-content:center;padding:15px}
+.skill-modal{width:100%;max-width:480px;background:white;padding:28px;border-radius:18px}
+.skill-modal h2{margin-bottom:18px;color:#20213d}
+.skill-modal label{display:block;margin:13px 0 6px;font-size:14px;font-weight:600}
+.skill-modal input,.skill-modal select,.skill-modal textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal-actions button{flex:1;padding:12px;border:none;border-radius:9px;cursor:pointer;font-weight:600}
+.save-btn{background:#5144a5;color:white}
+.cancel-btn{background:#eeeef3;color:#333}
+#statusMessage{margin:15px 0;font-size:14px}
+@media(max-width:600px){.explore-container{padding:20px 14px}.explore-hero{padding:25px 20px}.explore-hero h1{font-size:25px}}
 </style>
 </head>
 
 <body>
+<div class="explore-container">
 
-<div class="layout">
+<section class="explore-hero">
+<h1>Explore Skills</h1>
+<p>Discover something new to learn or share your knowledge with others.</p>
+</section>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="logo">Lear<span>neo</span></div>
-
-        <div class="menu-label">WORKSPACE</div>
-
-        <a href="dashboard.html" class="nav-link">
-            <span>⌂</span><span class="nav-text">Dashboard</span>
-        </a>
-
-        <a href="explore-skills.html" class="nav-link active">
-            <span>✧</span><span class="nav-text">Explore Skills</span>
-        </a>
-
-        <a href="#" class="nav-link">
-            <span>▣</span><span class="nav-text">My Learning</span>
-        </a>
-
-        <a href="#" class="nav-link">
-            <span>♧</span><span class="nav-text">My Teaching</span>
-        </a>
-
-        <div class="menu-label" style="margin-top:25px;">ACCOUNT</div>
-
-        <a href="dashboard.html" class="nav-link">
-            <span>◉</span><span class="nav-text">My Profile</span>
-        </a>
-
-        <div class="sidebar-bottom">
-            <button class="logout" onclick="logout()">↪ &nbsp; Logout</button>
-        </div>
-    </aside>
-
-    <!-- MAIN -->
-    <main class="main">
-
-        <div class="topbar">
-            <div class="breadcrumb">Workspace / Explore Skills</div>
-
-            <div class="user-info">
-                <div class="avatar" id="avatar">U</div>
-                <span id="userName">Learneo User</span>
-            </div>
-        </div>
-
-        <div class="heading">
-            <h1>Explore Skills ✨</h1>
-            <p>Discover something new, share your knowledge, and grow together.</p>
-        </div>
-
-        <section class="hero">
-            <div>
-                <h2>Every skill starts with curiosity.</h2>
-                <p>Find people to learn from or share what you already know.<br>
-                Your next learning journey starts here.</p>
-            </div>
-            <div class="hero-icon">🚀</div>
-        </section>
-
-        <div class="search-row">
-            <div class="search-box">
-                <span class="search-icon">⌕</span>
-                <input type="text" id="searchInput"
-                       placeholder="Search Java, Python, Web Development...">
-            </div>
-
-            <button class="add-btn" onclick="openModal()">＋ Add Your Skill</button>
-        </div>
-
-        <div class="filter-row">
-            <button class="filter active" data-category="All">All Skills</button>
-            <button class="filter" data-category="Programming">Programming</button>
-            <button class="filter" data-category="Web Development">Web Development</button>
-            <button class="filter" data-category="Design">Design</button>
-            <button class="filter" data-category="Business">Business</button>
-            <button class="filter" data-category="Other">Other</button>
-        </div>
-
-        <div class="section-heading">
-            <h2>Popular Skills</h2>
-            <span class="result-count" id="resultCount">Loading skills...</span>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid">
-            <div class="empty-state">
-                <h3>Loading skills...</h3>
-                <p>Please wait while we fetch available skills.</p>
-            </div>
-        </div>
-
-    </main>
+<div class="explore-controls">
+<input type="search" id="skillSearch" placeholder="Search skills...">
+<select id="categoryFilter">
+<option value="">All Skills</option>
+<option value="Programming">Programming</option>
+<option value="Design">Design</option>
+<option value="Business">Business</option>
+<option value="Languages">Languages</option>
+<option value="Other">Other</option>
+</select>
 </div>
 
-<!-- ADD SKILL MODAL -->
-<div class="modal" id="skillModal">
-    <div class="modal-content">
+<p id="statusMessage"></p>
+<div class="skill-grid" id="skillGrid">
+<div class="empty-state">Loading skills...</div>
+</div>
+</div>
 
-        <div class="modal-header">
-            <h2>Add Your Skill</h2>
-            <button class="close-btn" onclick="closeModal()">×</button>
-        </div>
+<div class="modal-overlay" id="skillModal">
+<div class="skill-modal">
+<h2 id="modalTitle">Add Skill</h2>
 
-        <form id="skillForm">
+<form id="skillForm">
+<input type="hidden" id="selectedSkillId">
+<input type="hidden" id="selectedSkillType">
 
-            <div class="form-group">
-                <label>Skill Name</label>
-                <input type="text" id="skillName"
-                       placeholder="Example: Java" required>
-            </div>
+<label for="skillLevel">Your Skill Level</label>
+<select id="skillLevel" required>
+<option value="BEGINNER">Beginner</option>
+<option value="INTERMEDIATE">Intermediate</option>
+<option value="ADVANCED">Advanced</option>
+</select>
 
-            <div class="form-group">
-                <label>Category</label>
-                <select id="skillCategory" required>
-                    <option value="">Select Category</option>
-                    <option value="Programming">Programming</option>
-                    <option value="Web Development">Web Development</option>
-                    <option value="Design">Design</option>
-                    <option value="Business">Business</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
+<label for="experience">Experience (Years)</label>
+<input type="number" id="experience" min="0" max="50" value="0" required>
 
-            <div class="form-group">
-                <label>Skill Type</label>
-                <select id="skillType" required>
-                    <option value="LEARN">I want to Learn</option>
-                    <option value="TEACH">I can Teach</option>
-                </select>
-            </div>
+<label for="hourlyPrice">Hourly Price (₹)</label>
+<input type="number" id="hourlyPrice" min="0" step="1" value="0">
 
-            <button type="submit" class="submit-btn">Add Skill</button>
+<label for="skillDescription">Description</label>
+<textarea id="skillDescription" rows="3" placeholder="Tell us about your skill..."></textarea>
 
-            <p class="message" id="formMessage"></p>
-
-        </form>
-    </div>
+<div class="modal-actions">
+<button type="button" class="cancel-btn" id="cancelModal">Cancel</button>
+<button type="submit" class="save-btn" id="saveSkillButton">Add Skill</button>
+</div>
+</form>
+</div>
 </div>
 
 <script>
-const API = "/api";
+document.addEventListener("DOMContentLoaded", () => {
 
-let allSkills = [];
-let selectedCategory = "All";
+    const API = "/api";
+    const grid = document.getElementById("skillGrid");
+    const searchInput = document.getElementById("skillSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const modal = document.getElementById("skillModal");
+    const form = document.getElementById("skillForm");
+    const status = document.getElementById("statusMessage");
+    const saveButton = document.getElementById("saveSkillButton");
 
-const token =
-    localStorage.getItem("token") ||
-    sessionStorage.getItem("token");
+    const userId = localStorage.getItem("userId") ||
+                   sessionStorage.getItem("userId");
 
-const userId =
-    localStorage.getItem("userId") ||
-    sessionStorage.getItem("userId");
+    const token = localStorage.getItem("token") ||
+                  sessionStorage.getItem("token");
 
-const savedName =
-    localStorage.getItem("name") ||
-    sessionStorage.getItem("name") ||
-    "Learneo User";
+    let allSkills = [];
 
-document.getElementById("userName").textContent = savedName;
-document.getElementById("avatar").textContent =
-    savedName.charAt(0).toUpperCase();
-
-function authHeaders() {
-    return {
-        "Authorization": "Bearer " + token,
-        "Content-Type": "application/json"
-    };
-}
-
-// LOAD SKILLS
-async function loadSkills() {
-    if (!token || !userId) {
-        window.location.href = "login.html";
-        return;
+    function authHeaders(json = false) {
+        const headers = {};
+        if (token) headers.Authorization = "Bearer " + token;
+        if (json) headers["Content-Type"] = "application/json";
+        return headers;
     }
 
-    try {
-        const response = await fetch(`${API}/skills`, {
-            headers: authHeaders()
-        });
-
-        if (!response.ok) {
-            throw new Error("Unable to load skills");
-        }
-
-        allSkills = await response.json();
-        renderSkills();
-
-    } catch (error) {
-        document.getElementById("skillsGrid").innerHTML = `
-            <div class="empty-state">
-                <h3>Unable to load skills</h3>
-                <p>${error.message}. Please check your server.</p>
-            </div>`;
-        document.getElementById("resultCount").textContent = "";
-    }
-}
-
-// DISPLAY SKILLS
-function renderSkills() {
-    const search = document.getElementById("searchInput")
-        .value.trim().toLowerCase();
-
-    const filtered = allSkills.filter(skill => {
-        const name = (skill.name || "").toLowerCase();
-        const category = (skill.category || "Other");
-
-        const matchesSearch = name.includes(search);
-        const matchesCategory =
-            selectedCategory === "All" ||
-            category.toLowerCase() === selectedCategory.toLowerCase();
-
-        return matchesSearch && matchesCategory;
-    });
-
-    document.getElementById("resultCount").textContent =
-        `${filtered.length} skills found`;
-
-    const grid = document.getElementById("skillsGrid");
-
-    if (filtered.length === 0) {
-        grid.innerHTML = `
-            <div class="empty-state">
-                <h3>No skills found</h3>
-                <p>Try another search or add a new skill.</p>
-            </div>`;
-        return;
+    function showStatus(message, isError = false) {
+        status.textContent = message;
+        status.style.color = isError ? "#d93025" : "#26834a";
     }
 
-    grid.innerHTML = filtered.map(skill => `
-        <div class="skill-card">
-            <div class="skill-icon">${getIcon(skill.name)}</div>
+    async function loadSkills() {
+        grid.innerHTML = '<div class="empty-state">Loading skills...</div>';
 
-            <h3>${escapeHTML(skill.name || "Unnamed Skill")}</h3>
-
-            <div class="skill-category">
-                ${escapeHTML(skill.category || "Other")}
-            </div>
-
-            <p class="skill-description">
-                Explore this skill and connect with learners and teachers.
-            </p>
-
-            <div class="card-bottom">
-                <span class="skill-type">Explore this skill</span>
-                <button class="learn-btn"
-                    onclick="chooseSkill(${Number(skill.id)})">
-                    Explore →
-                </button>
-            </div>
-        </div>
-    `).join("");
-}
-
-function getIcon(name) {
-    const icons = {
-        "java": "☕",
-        "python": "🐍",
-        "javascript": "⚡",
-        "html": "🌐",
-        "css": "🎨",
-        "react": "⚛️",
-        "sql": "🗄️",
-        "photoshop": "🖌️",
-        "communication": "💬",
-        "marketing": "📈"
-    };
-
-    return icons[(name || "").toLowerCase()] || "💡";
-}
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
-
-// SEARCH
-document.getElementById("searchInput")
-    .addEventListener("input", renderSkills);
-
-// CATEGORY FILTER
-document.querySelectorAll(".filter").forEach(button => {
-    button.addEventListener("click", () => {
-        document.querySelectorAll(".filter")
-            .forEach(item => item.classList.remove("active"));
-
-        button.classList.add("active");
-        selectedCategory = button.dataset.category;
-
-        renderSkills();
-    });
-});
-
-// OPEN / CLOSE MODAL
-function openModal() {
-    document.getElementById("skillModal").classList.add("show");
-}
-
-function closeModal() {
-    document.getElementById("skillModal").classList.remove("show");
-}
-
-function chooseSkill(id) {
-    const skill = allSkills.find(item => Number(item.id) === id);
-
-    if (!skill) return;
-
-    document.getElementById("skillName").value = skill.name;
-    document.getElementById("skillType").value = "LEARN";
-
-    openModal();
-}
-
-// ADD SKILL AND ASSIGN TO USER
-document.getElementById("skillForm")
-    .addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("skillName").value.trim();
-    const category = document.getElementById("skillCategory").value;
-    const type = document.getElementById("skillType").value;
-    const message = document.getElementById("formMessage");
-    const submitButton = this.querySelector("button[type='submit']");
-
-    if (!name || !category || !type) {
-        message.textContent = "Please fill all fields.";
-        return;
-    }
-
-    submitButton.disabled = true;
-    message.textContent = "Adding skill...";
-
-    try {
-        let skill = allSkills.find(item =>
-            (item.name || "").toLowerCase() === name.toLowerCase()
-        );
-
-        // Create skill if it doesn't exist
-        if (!skill) {
-            const createResponse = await fetch(`${API}/skills`, {
-                method: "POST",
-                headers: authHeaders(),
-                body: JSON.stringify({ name, category })
+        try {
+            const response = await fetch(`${API}/skills`, {
+                headers: authHeaders()
             });
 
-            if (!createResponse.ok) {
-                throw new Error(await createResponse.text());
+            if (!response.ok) {
+                throw new Error("Could not load skills. HTTP " + response.status);
             }
 
-            skill = await createResponse.json();
-            allSkills.push(skill);
+            const data = await response.json();
+            allSkills = Array.isArray(data) ? data : [];
+            renderSkills();
+
+        } catch (error) {
+            grid.innerHTML = '<div class="empty-state">Unable to load skills. Please try again.</div>';
+            showStatus(error.message, true);
+            console.error(error);
         }
-
-        // Assign skill to logged-in user
-        const assignResponse = await fetch(
-            `${API}/user-skills/${userId}/${skill.id}?type=${encodeURIComponent(type)}`,
-            {
-                method: "POST",
-                headers: authHeaders()
-            }
-        );
-
-        if (!assignResponse.ok) {
-            throw new Error(await assignResponse.text());
-        }
-
-        message.textContent = "Skill added successfully!";
-
-        await loadSkills();
-
-        setTimeout(() => {
-            closeModal();
-            document.getElementById("skillForm").reset();
-            message.textContent = "";
-        }, 800);
-
-    } catch (error) {
-        message.textContent = error.message || "Something went wrong.";
-    } finally {
-        submitButton.disabled = false;
     }
+
+    function renderSkills() {
+        const search = searchInput.value.trim().toLowerCase();
+        const category = categoryFilter.value.toLowerCase();
+
+        const filtered = allSkills.filter(skill => {
+            const name = (skill.name || "").toLowerCase();
+            const description = (skill.description || "").toLowerCase();
+            const skillCategory = (skill.category || "Other").toLowerCase();
+
+            return (name.includes(search) || description.includes(search))
+                && (!category || skillCategory === category);
+        });
+
+        if (!filtered.length) {
+            grid.innerHTML = '<div class="empty-state">No skills found. Try another search.</div>';
+            return;
+        }
+
+        grid.innerHTML = filtered.map(skill => `
+            <div class="skill-card">
+                <div class="skill-icon">✦</div>
+                <h3>${escapeHTML(skill.name || "Untitled Skill")}</h3>
+                <p>${escapeHTML(skill.description || "Explore and develop this skill with Learneo.")}</p>
+                <div class="skill-actions">
+                    <button class="learn-btn" data-id="${skill.id}" data-type="LEARN">Learn</button>
+                    <button class="teach-btn" data-id="${skill.id}" data-type="TEACH">Teach</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function openModal(skillId, type) {
+        if (!userId || !token) {
+            alert("Please login first to add a skill.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        document.getElementById("selectedSkillId").value = skillId;
+        document.getElementById("selectedSkillType").value = type;
+        document.getElementById("modalTitle").textContent =
+            type === "LEARN" ? "Add Learning Skill" : "Add Teaching Skill";
+
+        modal.style.display = "flex";
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+        form.reset();
+    }
+
+    grid.addEventListener("click", event => {
+        const button = event.target.closest("button[data-id]");
+        if (!button) return;
+
+        openModal(button.dataset.id, button.dataset.type);
+    });
+
+    document.getElementById("cancelModal").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal();
+    });
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const skillId = document.getElementById("selectedSkillId").value;
+        const skillType = document.getElementById("selectedSkillType").value;
+
+        const payload = {
+            skillType: skillType,
+            skillLevel: document.getElementById("skillLevel").value,
+            experience: Number(document.getElementById("experience").value),
+            hourlyPrice: Number(document.getElementById("hourlyPrice").value || 0),
+            description: document.getElementById("skillDescription").value.trim()
+        };
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        try {
+            const response = await fetch(
+                `${API}/user-skills/${encodeURIComponent(userId)}/${encodeURIComponent(skillId)}`,
+                {
+                    method: "POST",
+                    headers: authHeaders(true),
+                    body: JSON.stringify(payload)
+                }
+            );
+
+            const result = await response.json().catch(() => null);
+
+            if (!response.ok) {
+                throw new Error(typeof result === "string"
+                    ? result
+                    : "Unable to add skill. HTTP " + response.status);
+            }
+
+            closeModal();
+            showStatus("Skill added successfully!");
+            await loadSkills();
+
+        } catch (error) {
+            showStatus(error.message, true);
+            console.error(error);
+        } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = "Add Skill";
+        }
+    });
+
+    searchInput.addEventListener("input", renderSkills);
+    categoryFilter.addEventListener("change", renderSkills);
+
+    loadSkills();
 });
-
-// LOGOUT
-function logout() {
-    localStorage.clear();
-    sessionStorage.clear();
-    window.location.href = "login.html";
-}
-
-// INITIAL LOAD
-loadSkills();
 </script>
 
 </body>
