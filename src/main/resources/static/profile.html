@@ -2,277 +2,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learneo | My Profile</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | My Profile</title>
+    <link rel="stylesheet" href="css/learneo-pages.css">
 
-<style>
-:root{--navy:#111b3c;--blue:#5267e9;--purple:#8065e9;--bg:#f5f6fc;--muted:#858da6;--border:#e9eaf2}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:#202847}
-button,input,textarea{font:inherit}
-.sidebar{width:245px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;padding:27px 17px}
-.brand{font:800 25px Manrope;padding:0 13px}
-.brand span{color:#929aff}
-.tagline{font-size:11px;color:#aab2d0;padding:5px 13px 30px}
-.nav-label{font-size:10px;letter-spacing:1.5px;color:#8994bb;padding:17px 13px 9px}
-.nav-link{display:flex;gap:12px;padding:12px 13px;border-radius:10px;color:#c4cbe1;text-decoration:none;font-size:13px;margin:3px 0}
-.nav-link:hover,.nav-link.active{background:#293765;color:white}
-.main{margin-left:245px;padding:30px 38px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.breadcrumb{font-size:12px;color:var(--muted)}
-.avatar-small{width:40px;height:40px;border-radius:50%;background:#e7e9ff;color:var(--blue);display:grid;place-items:center;font-weight:800}
-.heading{font:800 27px Manrope;margin-bottom:7px}
-.subtitle{font-size:13px;color:var(--muted);margin-bottom:25px}
-.profile-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
-.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:18px}
-.profile-card{text-align:center}
-.big-avatar{width:95px;height:95px;border-radius:50%;background:linear-gradient(130deg,#dfe4ff,#eee5ff);color:#5969df;display:grid;place-items:center;font:800 35px Manrope;margin:0 auto 15px}
-.user-name{font:800 19px Manrope}
-.user-email{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
-.profile-tag{display:inline-block;background:#eef0ff;color:#5966d8;padding:6px 12px;border-radius:20px;font-size:10px;font-weight:700;margin-top:14px}
-.side-info{text-align:left;border-top:1px solid var(--border);margin-top:20px;padding-top:17px}
-.info-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:12px}
-.info-row span:first-child{color:var(--muted)}
-.info-row span:last-child{font-weight:700;text-align:right;overflow-wrap:anywhere}
-.section-title{font:800 17px Manrope;margin-bottom:5px}
-.section-subtitle{font-size:12px;color:var(--muted);margin-bottom:20px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{margin-bottom:15px}
-.field.full{grid-column:1/-1}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-.field input,.field textarea{width:100%;border:1px solid var(--border);border-radius:9px;padding:12px;outline:none;font-size:13px}
-.field textarea{min-height:105px;resize:vertical}
-.field input:focus,.field textarea:focus{border-color:var(--blue)}
-.primary-btn{border:0;border-radius:9px;padding:12px 19px;background:linear-gradient(120deg,var(--blue),var(--purple));color:white;font-weight:700;font-size:12px;cursor:pointer}
-.primary-btn:disabled{opacity:.6;cursor:wait}
-.skill-list{display:flex;flex-wrap:wrap;gap:9px}
-.skill-chip{background:#eef0ff;color:#5664d6;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:700}
-.skill-chip.learn{background:#f1ebff;color:#7958c9}
-.empty-text{font-size:12px;color:var(--muted)}
-.notice{font-size:12px;margin-top:12px;min-height:17px}
-.success{color:#16845b}.error{color:#d04d61}
-@media(max-width:900px){.profile-layout{grid-template-columns:1fr}.main{padding:25px}}
-@media(max-width:650px){.sidebar{width:65px;padding:20px 7px}.brand{font-size:0}.brand:after{content:"L";font-size:23px;color:#929aff}.tagline,.nav-label,.nav-link span:last-child{display:none}.nav-link{justify-content:center}.main{margin-left:65px;padding:20px 13px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-</style>
+    <style>
+        .profile-cover {
+            height:155px;
+            background:linear-gradient(120deg,#25234f,#6658d9);
+            border-radius:18px;
+            position:relative;
+            margin:25px 0 0;
+        }
+        .profile-main {
+            background:#fff;
+            border:1px solid #edf0f5;
+            border-radius:18px;
+            padding:0 25px 25px;
+            margin-bottom:20px;
+        }
+        .profile-intro {
+            display:flex;
+            align-items:flex-end;
+            justify-content:space-between;
+            gap:15px;
+            flex-wrap:wrap;
+            margin-top:-42px;
+            position:relative;
+        }
+        .profile-avatar {
+            width:100px;height:100px;border-radius:25px;
+            background:#eeeaff;border:5px solid white;
+            display:grid;place-items:center;
+            color:#6559d9;font-size:34px;font-weight:800;
+        }
+        .profile-name {margin-top:12px}
+        .profile-name h2 {margin:0 0 5px;color:#252943;font-size:23px}
+        .profile-name p {margin:0;color:#8b93a5;font-size:13px}
+        .profile-actions {display:flex;gap:9px;margin-bottom:5px}
+        .profile-details {
+            display:grid;grid-template-columns:1.2fr .8fr;gap:18px;
+        }
+        .profile-panel {
+            background:white;border:1px solid #edf0f5;
+            border-radius:16px;padding:22px;
+        }
+        .profile-panel h3 {margin:0 0 18px;font-size:16px;color:#292e48}
+        .profile-field {margin-bottom:16px}
+        .profile-field label {
+            display:block;font-size:12px;font-weight:600;
+            color:#687188;margin-bottom:7px;
+        }
+        .profile-field input,.profile-field textarea {
+            width:100%;box-sizing:border-box;padding:12px 13px;
+            border:1px solid #e5e7ef;border-radius:10px;
+            outline:none;font:inherit;font-size:13px;color:#333950;
+            background:#fff;
+        }
+        .profile-field input:focus,.profile-field textarea:focus {
+            border-color:#796de4;
+        }
+        .profile-field textarea {resize:vertical;min-height:105px}
+        .profile-field input:disabled {background:#f7f7fa;color:#9299a9}
+        .profile-info-row {
+            display:flex;justify-content:space-between;gap:12px;
+            padding:13px 0;border-bottom:1px solid #f0f1f5;
+            font-size:13px;
+        }
+        .profile-info-row:last-child {border-bottom:0}
+        .profile-info-row span:first-child {color:#9299a9}
+        .profile-info-row strong {color:#333950;text-align:right}
+        .profile-tip {
+            background:#f5f3ff;color:#6559b8;padding:14px;
+            border-radius:12px;font-size:12px;line-height:1.6;margin-top:18px;
+        }
+        @media(max-width:800px) {
+            .profile-details {grid-template-columns:1fr}
+        }
+        @media(max-width:550px) {
+            .profile-main {padding:0 15px 20px}
+            .profile-actions {width:100%}
+            .profile-actions button {flex:1}
+        }
+    </style>
 </head>
+
 <body>
+<div class="app">
 
-<aside class="sidebar">
-    <div class="brand">Lear<span>neo</span></div>
-    <div class="tagline">Teach What You Know. Learn What You Need.</div>
-    <div class="nav-label">WORKSPACE</div>
-    <a class="nav-link" href="/dashboard.html"><span>▦</span><span>Dashboard</span></a>
-    <a class="nav-link" href="/explore-skills.html"><span>⌕</span><span>Explore Skills</span></a>
-    <div class="nav-label">MY ACTIVITIES</div>
-    <a class="nav-link" href="/my-learning.html"><span>📚</span><span>My Learning</span></a>
-    <a class="nav-link" href="/my-teaching.html"><span>🎓</span><span>My Teaching</span></a>
-    <div class="nav-label">ACCOUNT</div>
-    <a class="nav-link active" href="/profile.html"><span>👤</span><span>My Profile</span></a>
-    <a class="nav-link" href="#" onclick="logout();return false"><span>↪</span><span>Logout</span></a>
-</aside>
-
-<main class="main">
-    <div class="topbar">
-        <div class="breadcrumb">Workspace / My Profile</div>
-        <div class="avatar-small" id="topAvatar">U</div>
-    </div>
-
-    <h1 class="heading">My Profile</h1>
-    <p class="subtitle">Manage your personal information and your Learneo identity.</p>
-
-    <div class="profile-layout">
-        <div>
-            <div class="panel profile-card">
-                <div class="big-avatar" id="bigAvatar">U</div>
-                <h2 class="user-name" id="displayName">Loading...</h2>
-                <p class="user-email" id="displayEmail">Loading profile...</p>
-                <span class="profile-tag">LEARNER & TEACHER</span>
-                <div class="side-info">
-                    <div class="info-row"><span>Account ID</span><span id="accountId">—</span></div>
-                    <div class="info-row"><span>Teaching Skills</span><span id="teachCount">0</span></div>
-                    <div class="info-row"><span>Learning Interests</span><span id="learnCount">0</span></div>
-                </div>
-            </div>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">L</div>
+            <span>Learneo</span>
         </div>
 
-        <div>
-            <div class="panel">
-                <h2 class="section-title">Personal Information</h2>
-                <p class="section-subtitle">Update your profile details.</p>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav">
+            <a href="dashboard.html"><span class="ico">⌂</span> Dashboard</a>
+            <a href="explore-teachers.html"><span class="ico">⌕</span> Explore Teachers</a>
+            <a href="find-learners.html"><span class="ico">♧</span> Find Learners</a>
+            <a href="my-learning.html"><span class="ico">◫</span> My Learning</a>
+            <a href="my-teaching.html"><span class="ico">✦</span> My Teaching</a>
+        </nav>
+
+        <div class="nav-label">COMMUNICATION</div>
+        <nav class="nav">
+            <a href="requests.html"><span class="ico">⇄</span> Requests</a>
+            <a href="messages.html"><span class="ico">▤</span> Messages</a>
+            <a href="sessions.html"><span class="ico">◷</span> Sessions</a>
+            <a href="favorites.html"><span class="ico">♡</span> Favorites</a>
+            <a href="notifications.html"><span class="ico">♢</span> Notifications</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="active"><span class="ico">◎</span> My Profile</a>
+            <a href="wallet.html"><span class="ico">▣</span> Wallet & Earnings</a>
+            <a href="login.html"><span class="ico">↪</span> Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+            <div class="crumb">Workspace / <strong>My Profile</strong></div>
+            <div class="top-actions">
+                <a href="dashboard.html" class="avatar">L</a>
+            </div>
+        </header>
+
+        <section class="page-head">
+            <div>
+                <div class="eyebrow">YOUR IDENTITY</div>
+                <h1>My Profile</h1>
+                <p class="sub">Manage your personal information and public profile.</p>
+            </div>
+        </section>
+
+        <div class="profile-cover"></div>
+
+        <section class="profile-main">
+            <div class="profile-intro">
+                <div>
+                    <div class="profile-avatar" id="profileAvatar">L</div>
+                    <div class="profile-name">
+                        <h2 id="displayName">Learneo User</h2>
+                        <p>Learning & Teaching Community Member</p>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn soft" id="cancelEdit" style="display:none">Cancel</button>
+                    <button class="btn" id="editProfile">✎ Edit Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-details">
+
+            <div class="profile-panel">
+                <h3>Personal Information</h3>
 
                 <form id="profileForm">
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="name">Full Name</label>
-                            <input id="name" type="text" required maxlength="100">
-                        </div>
-                        <div class="field">
-                            <label for="email">Email Address</label>
-                            <input id="email" type="email" disabled>
-                        </div>
-                        <div class="field full">
-                            <label for="bio">About Me</label>
-                            <textarea id="bio" maxlength="1000" placeholder="Tell others about yourself, your interests and your experience..."></textarea>
-                        </div>
+
+                    <div class="profile-field">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" disabled>
                     </div>
-                    <button type="submit" class="primary-btn" id="saveBtn">Save Changes</button>
-                    <div class="notice" id="formMessage"></div>
+
+                    <div class="profile-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Your registered email" disabled>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="bio">About Me</label>
+                        <textarea id="bio" placeholder="Write something about yourself..." disabled></textarea>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter your city" disabled>
+                    </div>
+
+                    <button type="submit" class="btn" id="saveProfile" style="display:none">
+                        Save Changes
+                    </button>
+
                 </form>
             </div>
 
-            <div class="panel">
-                <h2 class="section-title">My Teaching Skills</h2>
-                <p class="section-subtitle">Skills you have added to My Teaching.</p>
-                <div class="skill-list" id="teachingList"><span class="empty-text">Loading...</span></div>
+            <div class="profile-panel">
+                <h3>Account Information</h3>
+
+                <div class="profile-info-row">
+                    <span>Account Type</span>
+                    <strong>Teacher & Learner</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Platform</span>
+                    <strong>Learneo</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Account Status</span>
+                    <strong style="color:#21965b">Active</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Member Since</span>
+                    <strong id="memberSince">—</strong>
+                </div>
+
+                <div class="profile-tip">
+                    <strong>Profile tip</strong><br>
+                    Add a clear introduction and keep your skills updated.
+                    This helps other members understand what you can teach
+                    and what you want to learn.
+                </div>
             </div>
 
-            <div class="panel">
-                <h2 class="section-title">My Learning Interests</h2>
-                <p class="section-subtitle">Skills you want to learn.</p>
-                <div class="skill-list" id="learningList"><span class="empty-text">Loading...</span></div>
-            </div>
-        </div>
-    </div>
-</main>
+        </section>
 
-<script>
-const API="/api";
-const userId=localStorage.getItem("userId")||sessionStorage.getItem("userId");
-const token=localStorage.getItem("token")||sessionStorage.getItem("token");
-const tokenType=localStorage.getItem("tokenType")||sessionStorage.getItem("tokenType")||"Bearer";
+    </main>
+</div>
 
-function headers(extra={}){
-    const h={...extra};
-    if(token)h.Authorization=`${tokenType} ${token}`;
-    return h;
-}
-
-async function request(url,options={}){
-    const response=await fetch(url,{...options,headers:headers(options.headers||{})});
-    const raw=await response.text();
-    let data=null;
-    try{data=raw?JSON.parse(raw):null}catch{data=raw}
-    if(!response.ok){
-        throw new Error((data&&typeof data==="object"&&(data.message||data.error))||`Request failed (${response.status})`);
-    }
-    return data;
-}
-
-function escapeHtml(value){
-    return String(value??"").replace(/[&<>"']/g,c=>({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    })[c]);
-}
-
-function logout(){
-    ["token","tokenType","userId","name","email"].forEach(k=>{
-        localStorage.removeItem(k);
-        sessionStorage.removeItem(k);
-    });
-    location.href="/login.html";
-}
-
-function setName(name,email){
-    document.getElementById("displayName").textContent=name||"User";
-    document.getElementById("displayEmail").textContent=email||"";
-    const initial=(name||"U").trim().charAt(0).toUpperCase();
-    document.getElementById("bigAvatar").textContent=initial;
-    document.getElementById("topAvatar").textContent=initial;
-}
-
-async function loadProfile(){
-    if(!userId){
-        document.getElementById("formMessage").textContent="Please login to view your profile.";
-        document.getElementById("formMessage").className="notice error";
-        return;
-    }
-    try{
-        const profile=await request(`${API}/users/profile/${encodeURIComponent(userId)}`);
-        document.getElementById("name").value=profile.name||"";
-        document.getElementById("email").value=profile.email||"";
-        document.getElementById("bio").value=profile.bio||"";
-        document.getElementById("accountId").textContent=profile.id??userId;
-        setName(profile.name,profile.email);
-    }catch(error){
-        document.getElementById("formMessage").textContent="Profile could not be loaded: "+error.message;
-        document.getElementById("formMessage").className="notice error";
-    }
-}
-
-async function loadSkills(){
-    if(!userId)return;
-    try{
-        const data=await request(`${API}/user-skills/${encodeURIComponent(userId)}`);
-        const skills=Array.isArray(data)?data:[];
-        const teaching=skills.filter(s=>(s.skillType||s.type||"").toUpperCase()==="TEACH");
-        const learning=skills.filter(s=>(s.skillType||s.type||"").toUpperCase()==="LEARN");
-
-        document.getElementById("teachCount").textContent=teaching.length;
-        document.getElementById("learnCount").textContent=learning.length;
-
-        renderSkillList("teachingList",teaching,"teach");
-        renderSkillList("learningList",learning,"learn");
-    }catch(error){
-        document.getElementById("teachingList").textContent="Unable to load skills.";
-        document.getElementById("learningList").textContent="Unable to load skills.";
-    }
-}
-
-function renderSkillList(elementId,skills,type){
-    const element=document.getElementById(elementId);
-    if(!skills.length){
-        element.innerHTML='<span class="empty-text">No skills added yet.</span>';
-        return;
-    }
-    element.innerHTML=skills.map(s=>{
-        const name=s.skill?.name||s.skillName||"Unnamed Skill";
-        return `<span class="skill-chip ${type==="learn"?"learn":""}">${escapeHtml(name)}</span>`;
-    }).join("");
-}
-
-document.getElementById("profileForm").addEventListener("submit",async function(e){
-    e.preventDefault();
-    const name=document.getElementById("name").value.trim();
-    const bio=document.getElementById("bio").value.trim();
-    const message=document.getElementById("formMessage");
-    const btn=document.getElementById("saveBtn");
-
-    if(!name){
-        message.textContent="Name cannot be empty.";
-        message.className="notice error";
-        return;
-    }
-
-    btn.disabled=true;
-    btn.textContent="Saving...";
-    message.textContent="";
-
-    try{
-        const updated=await request(`${API}/users/profile/${encodeURIComponent(userId)}`,{
-            method:"PUT",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({name,bio})
-        });
-
-        localStorage.setItem("name",updated.name||name);
-        sessionStorage.setItem("name",updated.name||name);
-        setName(updated.name||name,document.getElementById("email").value);
-
-        message.textContent="Profile updated successfully!";
-        message.className="notice success";
-    }catch(error){
-        message.textContent="Unable to update profile: "+error.message;
-        message.className="notice error";
-    }finally{
-        btn.disabled=false;
-        btn.textContent="Save Changes";
-    }
-});
-
-loadProfile();
-loadSkills();
-</script>
+<script src="js/profile.js"></script>
 </body>
 </html>

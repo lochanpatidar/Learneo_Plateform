@@ -1,304 +1,330 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Create Account | Learneo</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
 
-    <style>
-        body {
-            min-height: 100vh;
-            background: #f5f7ff;
-        }
-
-        .register-wrapper {
-            min-height: calc(100vh - 82px);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .register-left {
-            background: linear-gradient(145deg, #14264f, #4169e1);
-            color: white;
-            padding: 70px 12%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .register-left h1 {
-            font-family: 'Manrope', sans-serif;
-            font-size: 45px;
-            line-height: 1.2;
-            margin: 25px 0;
-        }
-
-        .register-left h1 span {
-            color: #b9caff;
-        }
-
-        .register-left p {
-            color: #d8e1ff;
-            line-height: 1.8;
-            font-size: 15px;
-        }
-
-        .register-tag {
-            font-size: 11px;
-            letter-spacing: 2px;
-            font-weight: 800;
-            color: #cbd8ff;
-        }
-
-        .register-note {
-            margin-top: 45px;
-            padding: 20px;
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 12px;
-            font-size: 13px;
-            color: #e0e8ff;
-        }
-
-        .register-right {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 25px;
-        }
-
-        .register-card {
-            width: 100%;
-            max-width: 460px;
-            background: white;
-            padding: 38px;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(30,50,100,0.08);
-        }
-
-        .register-card h2 {
-            font-family: 'Manrope', sans-serif;
-            font-size: 29px;
-            margin-bottom: 10px;
-        }
-
-        .register-subtitle {
-            color: #78839a;
-            font-size: 13px;
-            margin-bottom: 25px;
-        }
-
-        .register-card label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 9px;
-        }
-
-        .register-card input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #e0e5f0;
-            border-radius: 9px;
-            outline: none;
-            font-family: inherit;
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
-
-        .register-card input:focus {
-            border-color: #4169e1;
-            box-shadow: 0 0 0 3px rgba(65,105,225,0.1);
-        }
-
-        .register-submit {
-            width: 100%;
-            padding: 15px;
-            background: #4169e1;
-            border: none;
-            border-radius: 9px;
-            color: white;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .register-submit:hover {
-            background: #294fc2;
-            transform: translateY(-2px);
-        }
-
-        .login-text {
-            text-align: center;
-            font-size: 13px;
-            color: #78839a;
-            margin-top: 23px;
-        }
-
-        .login-text a {
-            color: #4169e1;
-            font-weight: 700;
-        }
-
-        .back-home {
-            display: block;
-            text-align: center;
-            margin-top: 18px;
-            color: #78839a;
-            font-size: 12px;
-        }
-
-        @media (max-width: 800px) {
-            .register-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            .register-left {
-                padding: 45px 8%;
-            }
-
-            .register-left h1 {
-                font-size: 34px;
-            }
-
-            .register-note {
-                margin-top: 25px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .register-card {
-                padding: 28px 22px;
-            }
-
-            .register-left h1 {
-                font-size: 30px;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body class="auth-body">
 
-    <header class="navbar">
-        <a href="index.html" class="logo">
-            Learneo<span>.</span>
+<div class="auth-layout">
+
+    <section class="auth-left">
+
+        <a href="index.html" class="logo auth-logo">
+            <span class="logo-icon">L</span>
+            <span>Learneo<span class="logo-dot">.</span></span>
         </a>
 
-        <div class="nav-buttons">
-            <a href="index.html" class="login-btn">Home</a>
-            <a href="login.html" class="signup-btn">Login</a>
-        </div>
-    </header>
+        <div class="auth-left-content">
 
-    <main class="register-wrapper">
+            <span class="section-tag">JOIN THE COMMUNITY</span>
 
-        <!-- LEFT SIDE -->
-        <section class="register-left">
-
-            <span class="register-tag">
-                ✦ JOIN THE LEARNEO COMMUNITY
-            </span>
-
-            <h1>
-                Start your journey
-                towards <span>growth.</span>
-            </h1>
+            <h1>One account.<br><span>Endless possibilities.</span></h1>
 
             <p>
-                Create your account and connect with learners,
-                share your knowledge and discover new skills.
+                Learn new skills, share what you know and connect
+                with people who help you grow. Your journey starts here.
             </p>
 
-            <div class="register-note">
-                ✧ Learn something new. Teach what you know.
-            </div>
+            <div class="auth-quote">
+                <div class="quote-mark">✦</div>
 
-        </section>
-
-        <!-- RIGHT SIDE -->
-        <section class="register-right">
-
-            <div class="register-card">
-
-                <h2>Create Account</h2>
-
-                <p class="register-subtitle">
-                    Fill in your details to get started.
+                <p>
+                    You don't have to know everything.
+                    You just have to be willing to learn and share.
                 </p>
 
-                <form id="registerForm">
+                <span>WELCOME TO LEARNEO</span>
+            </div>
 
-                    <label for="name">Full Name</label>
+        </div>
+
+        <div class="auth-left-footer">
+            <span>© 2026 Learneo</span>
+            <span>Learn. Teach. Grow.</span>
+        </div>
+
+    </section>
+
+    <section class="auth-right">
+
+        <div class="auth-form-wrap">
+
+            <div class="mobile-auth-logo">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">L</span>
+                    <span>Learneo<span class="logo-dot">.</span></span>
+                </a>
+            </div>
+
+            <div class="auth-heading">
+
+                <span class="section-tag">GET STARTED FOR FREE</span>
+
+                <h2>Create your <span>account.</span></h2>
+
+                <p>Join Learneo and start your learning journey.</p>
+
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label for="name">Full name</label>
+
                     <input
                         type="text"
                         id="name"
                         name="name"
                         placeholder="Enter your full name"
+                        minlength="2"
                         required
-                        maxlength="100"
                     >
 
-                    <label for="email">Email Address</label>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email address</label>
+
                     <input
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="Enter your email"
+                        placeholder="you@example.com"
                         required
                     >
 
-                    <label for="phone">Phone Number</label>
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter your phone number"
-                        maxlength="15"
-                    >
+                </div>
+
+                <div class="form-group">
 
                     <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Create a password"
-                        required
-                        minlength="8"
-                    >
 
-                    <label for="confirmPassword">Confirm Password</label>
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        placeholder="Confirm your password"
-                        required
-                    >
+                    <div class="password-wrap">
 
-                    <button type="submit" class="register-submit">
-                        Create My Account →
-                    </button>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
 
-                </form>
+                        <button type="button"
+                                class="password-toggle"
+                                data-target="password">
+                            Show
+                        </button>
 
-                <p class="login-text">
-                    Already have an account?
-                    <a href="login.html">Login</a>
-                </p>
+                    </div>
 
-                <a href="index.html" class="back-home">
-                    ← Back to Home
-                </a>
+                    <small class="field-hint">
+                        Use at least 8 characters.
+                    </small>
 
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">Confirm password</label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Enter password again"
+                            required
+                        >
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-target="confirmPassword">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <label class="remember-row terms-row">
+
+                    <input type="checkbox" id="terms" required>
+
+                    <span>
+                        I agree to the
+                        <a href="#" class="terms-link">Terms of Service</a>
+                        and
+                        <a href="#" class="terms-link">Privacy Policy</a>.
+                    </span>
+
+                </label>
+
+                <button type="submit" class="auth-submit" id="registerButton">
+                    Create Account <span>→</span>
+                </button>
+
+                <p id="registerMessage" class="auth-message"></p>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>ALREADY A MEMBER?</span>
             </div>
 
-        </section>
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Log in</a>
+            </p>
 
-    </main>
-	<script src="js/script.js"></script>
+            <a href="index.html" class="back-home">← Back to homepage</a>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+	
+	// Registration API
+
+	document.getElementById("registerForm").addEventListener("submit", async function(event) {
+
+	    event.preventDefault();
+
+	    const name = document.getElementById("name").value.trim();
+	    const email = document.getElementById("email").value.trim();
+	    const password = document.getElementById("password").value;
+	    const confirmPassword = document.getElementById("confirmPassword").value;
+	    const terms = document.getElementById("terms").checked;
+
+	    const message = document.getElementById("registerMessage");
+	    const button = document.getElementById("registerButton");
+
+	    message.style.color = "#e05252";
+
+	    if (name.length < 2) {
+	        message.textContent = "Please enter your full name.";
+	        return;
+	    }
+
+	    if (password.length < 8) {
+	        message.textContent = "Password must contain at least 8 characters.";
+	        return;
+	    }
+
+	    if (password !== confirmPassword) {
+	        message.textContent = "Passwords do not match.";
+	        return;
+	    }
+
+	    if (!terms) {
+	        message.textContent = "Please accept the Terms and Privacy Policy.";
+	        return;
+	    }
+
+	    button.disabled = true;
+	    button.textContent = "Creating Account...";
+	    message.textContent = "Connecting to Learneo server...";
+
+	    try {
+
+	        const response = await fetch("/api/auth/register", {
+
+	            method: "POST",
+
+	            headers: {
+	                "Content-Type": "application/json"
+	            },
+
+	            body: JSON.stringify({
+	                name: name,
+	                email: email,
+	                password: password
+	            })
+
+	        });
+
+	        const responseText = await response.text();
+
+	        let result;
+
+	        try {
+	            result = JSON.parse(responseText);
+	        } catch {
+	            result = responseText;
+	        }
+
+	        if (!response.ok) {
+	            let errorMessage = typeof result === "string"
+	                ? result
+	                : result.message || result.error || "Registration failed.";
+
+	            throw new Error(errorMessage);
+	        }
+
+	        if (!result || !result.id || !result.token) {
+	            throw new Error("Invalid registration response from server.");
+	        }
+
+	        // Clear old login data
+	        localStorage.removeItem("userId");
+	        localStorage.removeItem("name");
+	        localStorage.removeItem("email");
+	        localStorage.removeItem("token");
+	        localStorage.removeItem("tokenType");
+
+	        sessionStorage.removeItem("userId");
+	        sessionStorage.removeItem("name");
+	        sessionStorage.removeItem("email");
+	        sessionStorage.removeItem("token");
+	        sessionStorage.removeItem("tokenType");
+
+	        // Save authenticated user
+	        localStorage.setItem("userId", result.id);
+	        localStorage.setItem("name", result.name || name);
+	        localStorage.setItem("email", result.email || email);
+	        localStorage.setItem("token", result.token);
+	        localStorage.setItem("tokenType", result.tokenType || "Bearer");
+
+	        message.style.color = "#279b70";
+	        message.textContent = "Account created successfully! Redirecting...";
+
+	        setTimeout(function() {
+	            window.location.href = "dashboard.html";
+	        }, 1500);
+
+	    } catch (error) {
+
+	        message.style.color = "#e05252";
+	        message.textContent = error.message || "Unable to connect to server.";
+
+	    } finally {
+
+	        button.disabled = false;
+	        button.innerHTML = 'Create Account <span>→</span>';
+
+	    }
+
+	});
+
+</script>
 
 </body>
 </html>

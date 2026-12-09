@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | Notifications</title>
+    <link rel="stylesheet" href="css/learneo-pages.css">
+    <style>
+        .notification-toolbar {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:14px;
+            flex-wrap:wrap;
+            margin:24px 0 18px;
+        }
+        .filter-tabs {display:flex;gap:8px;flex-wrap:wrap}
+        .filter-tabs button {
+            border:1px solid #e5e7eb;background:#fff;color:#64748b;
+            padding:9px 15px;border-radius:10px;font-weight:600;cursor:pointer;
+        }
+        .filter-tabs button.active {
+            background:#171b35;color:#fff;border-color:#171b35;
+        }
+        .notification-list {display:grid;gap:12px}
+        .notification-card {
+            display:flex;align-items:flex-start;gap:15px;
+            padding:19px;background:#fff;border:1px solid #edf0f5;
+            border-radius:16px;transition:.2s;
+        }
+        .notification-card:hover {border-color:#c7c9f8;transform:translateY(-1px)}
+        .notification-card.unread {background:#fafaff;border-color:#dedfff}
+        .notification-icon {
+            width:46px;height:46px;flex-shrink:0;border-radius:14px;
+            display:grid;place-items:center;font-size:21px;background:#f0edff;
+        }
+        .notification-icon.blue {background:#eaf3ff}
+        .notification-icon.green {background:#e8f8ef}
+        .notification-icon.orange {background:#fff3e7}
+        .notification-body {flex:1;min-width:0}
+        .notification-body h3 {font-size:14px;margin:1px 0 6px;color:#20243d}
+        .notification-body p {font-size:13px;color:#778096;line-height:1.6;margin:0}
+        .notification-meta {display:flex;align-items:center;gap:10px;margin-top:10px}
+        .notification-meta small {color:#9aa1b1;font-size:11px}
+        .unread-dot {width:8px;height:8px;background:#7065e8;border-radius:50%;display:inline-block}
+        .notification-actions {display:flex;gap:7px;align-items:center}
+        .notification-actions button {
+            border:0;background:transparent;color:#777f96;cursor:pointer;
+            padding:7px;border-radius:8px;font-size:12px;font-weight:600;
+        }
+        .notification-actions button:hover {background:#f0efff;color:#6559d9}
+        .notification-count {
+            display:inline-flex;align-items:center;justify-content:center;
+            min-width:22px;height:22px;padding:0 6px;border-radius:20px;
+            background:#eeeaff;color:#6859df;font-size:11px;font-weight:700;
+        }
+        .empty-state {display:none;text-align:center;padding:55px 20px;color:#8b93a5}
+        .empty-state .empty-icon {font-size:38px;margin-bottom:12px}
+        .empty-state h3 {color:#30354d;margin:0 0 7px}
+        @media(max-width:600px) {
+            .notification-card {padding:14px;gap:10px}
+            .notification-icon {width:39px;height:39px;font-size:18px}
+            .notification-actions {flex-direction:column}
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">L</div>
+            <span>Learneo</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav">
+            <a href="dashboard.html"><span class="ico">⌂</span> Dashboard</a>
+            <a href="explore-teachers.html"><span class="ico">⌕</span> Explore Teachers</a>
+            <a href="find-learners.html"><span class="ico">♧</span> Find Learners</a>
+            <a href="my-learning.html"><span class="ico">◫</span> My Learning</a>
+            <a href="my-teaching.html"><span class="ico">✦</span> My Teaching</a>
+        </nav>
+
+        <div class="nav-label">COMMUNICATION</div>
+        <nav class="nav">
+            <a href="requests.html"><span class="ico">⇄</span> Requests</a>
+            <a href="messages.html"><span class="ico">▤</span> Messages</a>
+            <a href="sessions.html"><span class="ico">◷</span> Sessions</a>
+            <a href="favorites.html"><span class="ico">♡</span> Favorites</a>
+            <a href="notifications.html" class="active">
+                <span class="ico">♢</span> Notifications
+                <span class="notification-count" id="sidebarUnread">3</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="profile.html"><span class="ico">◎</span> My Profile</a>
+            <a href="wallet.html"><span class="ico">▣</span> Wallet & Earnings</a>
+            <a href="login.html"><span class="ico">↪</span> Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+            <div class="crumb">Workspace / <strong>Notifications</strong></div>
+            <div class="top-actions">
+                <a href="profile.html" class="avatar">L</a>
+            </div>
+        </header>
+
+        <section class="page-head">
+            <div>
+                <div class="eyebrow">STAY UPDATED</div>
+                <h1>Notifications</h1>
+                <p class="sub">Keep track of your learning activities, requests and sessions.</p>
+            </div>
+            <button class="btn soft" id="markAllRead">✓ Mark all as read</button>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Total Notifications</span>
+                    <span class="stat-icon">♢</span>
+                </div>
+                <h2 id="totalCount">6</h2>
+                <small>All your updates</small>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Unread</span>
+                    <span class="stat-icon">●</span>
+                </div>
+                <h2 id="unreadCount">3</h2>
+                <small>Need your attention</small>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Requests</span>
+                    <span class="stat-icon">⇄</span>
+                </div>
+                <h2 id="requestCount">2</h2>
+                <small>Learning and teaching</small>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Session Updates</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h2 id="sessionCount">1</h2>
+                <small>Scheduled sessions</small>
+            </div>
+        </section>
+
+        <section class="notification-toolbar">
+            <div class="filter-tabs">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="unread">Unread</button>
+                <button data-filter="requests">Requests</button>
+                <button data-filter="sessions">Sessions</button>
+            </div>
+            <span class="sub" id="notificationSummary">Showing all notifications</span>
+        </section>
+
+        <section class="notification-list" id="notificationList">
+
+            <article class="notification-card unread" data-category="requests" data-unread="true">
+                <div class="notification-icon">✉️</div>
+                <div class="notification-body">
+                    <h3>New learning request</h3>
+                    <p>Rahul Sharma sent you a request to learn Java Programming. Check the request and respond.</p>
+                    <div class="notification-meta">
+                        <small>10 minutes ago</small>
+                        <span class="unread-dot"></span>
+                    </div>
+                </div>
+                <div class="notification-actions">
+                    <button data-action="open-requests">View</button>
+                    <button data-action="mark-read">Mark read</button>
+                </div>
+            </article>
+
+            <article class="notification-card unread" data-category="sessions" data-unread="true">
+                <div class="notification-icon blue">◷</div>
+                <div class="notification-body">
+                    <h3>Upcoming session reminder</h3>
+                    <p>Your Web Development learning session is scheduled. Check your session details before joining.</p>
+                    <div class="notification-meta">
+                        <small>1 hour ago</small>
+                        <span class="unread-dot"></span>
+                    </div>
+                </div>
+                <div class="notification-actions">
+                    <button data-action="open-sessions">View</button>
+                    <button data-action="mark-read">Mark read</button>
+                </div>
+            </article>
+
+            <article class="notification-card unread" data-category="requests" data-unread="true">
+                <div class="notification-icon green">✓</div>
+                <div class="notification-body">
+                    <h3>Request accepted</h3>
+                    <p>Your learning request for Python Programming has been accepted. You can now coordinate with your teacher.</p>
+                    <div class="notification-meta">
+                        <small>Yesterday</small>
+                        <span class="unread-dot"></span>
+                    </div>
+                </div>
+                <div class="notification-actions">
+                    <button data-action="open-messages">Message</button>
+                    <button data-action="mark-read">Mark read</button>
+                </div>
+            </article>
+
+            <article class="notification-card" data-category="general" data-unread="false">
+                <div class="notification-icon orange">⭐</div>
+                <div class="notification-body">
+                    <h3>Complete your profile</h3>
+                    <p>Add your skills and a short introduction to help other learners and teachers discover you.</p>
+                    <div class="notification-meta">
+                        <small>2 days ago</small>
+                    </div>
+                </div>
+                <div class="notification-actions">
+                    <button data-action="open-profile">View</button>
+                </div>
+            </article>
+
+            <article class="notification-card" data-category="general" data-unread="false">
+                <div class="notification-icon">♡</div>
+                <div class="notification-body">
+                    <h3>New learning opportunities</h3>
+                    <p>Explore teachers and discover new skills that match your learning interests.</p>
+                    <div class="notification-meta">
+                        <small>3 days ago</small>
+                    </div>
+                </div>
+                <div class="notification-actions">
+                    <button data-action="open-explore">Explore</button>
+                </div>
+            </article>
+
+            <article class="notification-card" data-category="general" data-unread="false">
+                <div class="notification-icon blue">✦</div>
+                <div class="notification-body">
+                    <h3>Welcome to Learneo!</h3>
+                    <p>Start your journey by sharing what you know and learning something new from the community.</p>
+                    <div class="notification-meta">
+                        <small>4 days ago</small>
+                    </div>
+                </div>
+                <div class="notification-actions">
+                    <button data-action="open-dashboard">Dashboard</button>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">♢</div>
+            <h3>No notifications found</h3>
+            <p>There are no notifications in this category right now.</p>
+        </div>
+
+    </main>
+</div>
+
+<script src="js/notifications.js"></script>
+</body>
+</html>
