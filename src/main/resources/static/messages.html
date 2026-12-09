@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | Messages</title>
+    <link rel="stylesheet" href="css/learneo-pages.css">
+
+    <style>
+        .chat-layout {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 20px;
+            min-height: 590px;
+        }
+
+        .chat-people {
+            border: 1px solid #e9eaf2;
+            border-radius: 14px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .chat-search {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5e7ef;
+            border-radius: 9px;
+            margin: 12px 0;
+            outline: none;
+        }
+
+        .chat-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f5;
+        }
+
+        .chat-person:hover,
+        .chat-person.selected {
+            background: #f2f0ff;
+        }
+
+        .chat-avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #eae7ff;
+            color: #6045d8;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .chat-person-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .chat-person-info strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .chat-person-info p {
+            margin: 5px 0 0;
+            color: #777b8e;
+            font-size: 12px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .chat-window {
+            border: 1px solid #e9eaf2;
+            border-radius: 14px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 17px;
+            border-bottom: 1px solid #eeeef4;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            display: inline-block;
+            background: #20b879;
+            border-radius: 50%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: 350px;
+            max-height: 430px;
+            overflow-y: auto;
+            background: #fafaff;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 12px 15px;
+            border-radius: 13px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: white;
+            border: 1px solid #ececf2;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: #6751df;
+            color: white;
+        }
+
+        .message small {
+            display: block;
+            margin-top: 5px;
+            opacity: .7;
+            font-size: 10px;
+            text-align: right;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid #eeeef4;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #e3e4ec;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            border: none;
+            border-radius: 10px;
+            padding: 0 20px;
+            background: #6751df;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media(max-width: 850px) {
+            .chat-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-people {
+                max-height: 250px;
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">L</div>
+            <span>Learneo</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav">
+            <a href="dashboard.html"><span class="ico">⌂</span> Dashboard</a>
+            <a href="explore-teachers.html"><span class="ico">⌕</span> Explore Teachers</a>
+            <a href="find-learners.html"><span class="ico">♙</span> Find Learners</a>
+            <a href="my-learning.html"><span class="ico">▣</span> My Learning</a>
+            <a href="my-teaching.html"><span class="ico">◈</span> My Teaching</a>
+            <a href="requests.html"><span class="ico">⇄</span> Requests & Offers</a>
+            <a href="messages.html" class="active"><span class="ico">▤</span> Messages</a>
+            <a href="sessions.html"><span class="ico">▦</span> Sessions</a>
+        </nav>
+
+        <div class="nav-label">PERSONAL</div>
+        <nav class="nav">
+            <a href="favorites.html"><span class="ico">♡</span> Favorites</a>
+            <a href="notifications.html"><span class="ico">♧</span> Notifications</a>
+            <a href="wallet.html"><span class="ico">▤</span> Wallet & Earnings</a>
+            <a href="profile.html"><span class="ico">◉</span> My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="brand-mark">?</div>
+            <div>
+                <strong>Need help?</strong>
+                <p>Visit our support center</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="menuBtn">☰</button>
+            <div class="crumb">Workspace / <strong>Messages</strong></div>
+            <div class="top-actions">
+                <button class="icon-btn" onclick="location.href='notifications.html'">♧</button>
+                <div class="avatar">LP</div>
+            </div>
+        </header>
+
+        <section class="page-head">
+            <div>
+                <div class="eyebrow">STAY CONNECTED</div>
+                <h1>Messages</h1>
+                <p class="sub">Chat with teachers and learners, discuss prices and coordinate sessions.</p>
+            </div>
+        </section>
+
+        <section class="chat-layout">
+
+            <div class="chat-people">
+                <div style="padding:15px">
+                    <h2 style="margin:0">Conversations</h2>
+                    <input type="text" class="chat-search" id="chatSearch"
+                           placeholder="Search conversations...">
+                </div>
+
+                <div class="chat-person selected" data-name="Rahul Sharma" data-initial="RS">
+                    <div class="chat-avatar">RS</div>
+                    <div class="chat-person-info">
+                        <strong>Rahul Sharma</strong>
+                        <p>Can we schedule a Java session?</p>
+                    </div>
+                </div>
+
+                <div class="chat-person" data-name="Priya Verma" data-initial="PV">
+                    <div class="chat-avatar">PV</div>
+                    <div class="chat-person-info">
+                        <strong>Priya Verma</strong>
+                        <p>Thank you for the guidance!</p>
+                    </div>
+                </div>
+
+                <div class="chat-person" data-name="Aditya Singh" data-initial="AS">
+                    <div class="chat-avatar">AS</div>
+                    <div class="chat-person-info">
+                        <strong>Aditya Singh</strong>
+                        <p>Let's discuss the session timing.</p>
+                    </div>
+                </div>
+
+                <div class="chat-person" data-name="Ananya Patel" data-initial="AP">
+                    <div class="chat-avatar">AP</div>
+                    <div class="chat-person-info">
+                        <strong>Ananya Patel</strong>
+                        <p>I have shared my learning goals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-window">
+
+                <div class="chat-header">
+                    <div class="chat-avatar" id="activeAvatar">RS</div>
+                    <div>
+                        <strong id="activeName">Rahul Sharma</strong>
+                        <p class="sub" style="margin:4px 0">
+                            <span class="online-dot"></span> Conversation
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message received">
+                        Hello! I want to learn Java programming.
+                        <small>10:30 AM</small>
+                    </div>
+
+                    <div class="message sent">
+                        Sure! I can help you with Core Java and OOP concepts.
+                        <small>10:32 AM</small>
+                    </div>
+
+                    <div class="message received">
+                        Can we schedule a Java session?
+                        <small>10:35 AM</small>
+                    </div>
+                </div>
+
+                <form class="chat-input-area" id="chatForm">
+                    <input type="text" id="messageInput"
+                           placeholder="Type your message..." autocomplete="off">
+                    <button type="submit">Send ➤</button>
+                </form>
+
+            </div>
+
+        </section>
+
+        <div id="toast" class="toast"></div>
+
+    </main>
+</div>
+
+<script src="js/messages.js"></script>
+</body>
+</html>

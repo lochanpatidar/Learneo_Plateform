@@ -2,589 +2,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learneo | My Teaching</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Teaching | Learneo</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/learneo-pages.css">
 
-<style>
-:root {
-    --navy:#111b3c;
-    --blue:#5267e9;
-    --purple:#8065e9;
-    --bg:#f5f6fc;
-    --muted:#858da6;
-    --border:#e9eaf2;
-    --white:#fff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:#202847}
-button,input,select,textarea{font:inherit}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-    width:250px;background:var(--navy);color:white;padding:26px 17px;
-    position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:10
-}
-.brand{font:800 25px Manrope,sans-serif;padding:0 13px 8px}
-.brand span{color:#8e9aff}
-.tagline{font-size:11px;color:#aab2d0;padding:0 13px 30px}
-.nav-label{font-size:10px;letter-spacing:1.5px;color:#8994bb;padding:15px 13px 9px}
-.nav-link{
-    display:flex;align-items:center;gap:12px;padding:12px 13px;
-    border-radius:10px;color:#c4cbe1;text-decoration:none;font-size:13px;
-    margin:3px 0;transition:.2s
-}
-.nav-link:hover,.nav-link.active{background:#293765;color:white}
-.nav-link.active{border-left:3px solid #8c91ff}
-.nav-icon{width:19px;text-align:center}
-.main{margin-left:250px;width:calc(100% - 250px);padding:30px 38px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.breadcrumb{font-size:12px;color:var(--muted)}
-.topbar-right{display:flex;align-items:center;gap:12px}
-.avatar{
-    width:39px;height:39px;border-radius:50%;display:grid;place-items:center;
-    background:#e7e9ff;color:var(--blue);font-weight:800
-}
-.page-title{font:800 27px Manrope,sans-serif;margin-bottom:7px}
-.page-subtitle{color:var(--muted);font-size:13px}
-.heading-row{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
-.primary-btn{
-    border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(120deg,var(--blue),var(--purple));
-    color:white;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 15px #5267e933
-}
-.primary-btn:hover{opacity:.9}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-bottom:25px}
-.stat-card,.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:21px}
-.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.stat-icon{width:39px;height:39px;border-radius:11px;background:#eef0ff;display:grid;place-items:center;font-size:18px}
-.stat-number{font:800 25px Manrope,sans-serif}
-.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
-.section-heading{font:800 17px Manrope,sans-serif}
-.section-note{font-size:12px;color:var(--muted);margin-top:5px}
-.toolbar{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap}
-.search{flex:1;min-width:200px;position:relative}
-.search input{
-    width:100%;border:1px solid var(--border);border-radius:10px;
-    padding:12px 14px 12px 38px;outline:none;background:white;font-size:13px
-}
-.search span{position:absolute;left:13px;top:11px}
-.filter{
-    border:1px solid var(--border);background:white;border-radius:10px;
-    padding:11px 13px;color:#59617c;outline:none;font-size:13px
-}
-.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.skill-card{background:white;border:1px solid var(--border);border-radius:15px;padding:21px;min-width:0}
-.skill-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.skill-name{font:800 17px Manrope,sans-serif;overflow-wrap:anywhere}
-.level{
-    display:inline-block;margin-top:9px;padding:5px 9px;border-radius:20px;
-    background:#eef0ff;color:#5966d8;font-size:10px;font-weight:700
-}
-.description{font-size:12px;color:#777f98;line-height:1.7;margin:15px 0}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.detail-label{font-size:10px;color:var(--muted);margin-bottom:5px}
-.detail-value{font-size:13px;font-weight:700}
-.card-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
-.small-btn{border:1px solid var(--border);background:white;padding:8px 13px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-.small-btn.edit{color:var(--blue)}
-.small-btn.delete{color:#e05c70}
-.empty{
-    background:white;border:1px dashed #d9dced;border-radius:15px;
-    padding:55px 20px;text-align:center;color:var(--muted);grid-column:1/-1
-}
-.empty-icon{font-size:35px;margin-bottom:12px}
-.empty h3{color:#303957;margin-bottom:7px}
-.empty p{font-size:12px;margin-bottom:17px}
-.modal-overlay{
-    display:none;position:fixed;inset:0;background:#10183288;z-index:30;
-    align-items:center;justify-content:center;padding:15px
-}
-.modal-overlay.show{display:flex}
-.modal{background:white;width:100%;max-width:520px;border-radius:17px;padding:25px;max-height:92vh;overflow-y:auto}
-.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.modal-header h2{font:800 19px Manrope,sans-serif}
-.close{border:0;background:#f0f1f7;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:19px}
-.form-group{margin-bottom:15px}
-.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-.form-group input,.form-group select,.form-group textarea{
-    width:100%;padding:11px 12px;border:1px solid var(--border);
-    border-radius:9px;outline:none;font-size:13px;background:white
-}
-.form-group textarea{resize:vertical;min-height:85px}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
-.cancel-btn{border:1px solid var(--border);background:white;padding:11px 17px;border-radius:9px;cursor:pointer;font-weight:700;font-size:12px}
-.message{font-size:12px;margin:12px 0;color:#d04d61;min-height:16px}
-.loading{text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
-@media(max-width:950px){
-    .sidebar{width:215px}.main{margin-left:215px;width:calc(100% - 215px);padding:25px}
-}
-@media(max-width:700px){
-    .sidebar{width:65px;padding:20px 8px}
-    .brand{font-size:0;padding:5px;text-align:center}.brand:after{content:"L";font-size:23px;color:#8e9aff}
-    .tagline,.nav-label,.nav-link span:not(.nav-icon){display:none}
-    .nav-link{justify-content:center;padding:13px 5px}
-    .nav-icon{font-size:17px}
-    .main{margin-left:65px;width:calc(100% - 65px);padding:20px 14px}
-    .stats{grid-template-columns:1fr}
-    .skill-grid{grid-template-columns:1fr}
-    .heading-row{align-items:flex-start;flex-direction:column}
-    .form-row{grid-template-columns:1fr}
-}
-</style>
+    <style>
+        .teaching-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .teaching-header p,
+        .sub {
+            color: #777;
+        }
+
+        .teaching-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        }
+
+        .stat-card h2 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .teaching-section {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .teaching-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .item-card {
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 13px;
+        }
+
+        .item-card h3 {
+            margin: 12px 0;
+        }
+
+        .item-card p {
+            color: #777;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+
+        .item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #eeeaff;
+            color: #6651c8;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tag.green {
+            background: #e4f8ed;
+            color: #16834a;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state p {
+            margin: 12px 0 20px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(10,10,30,.65);
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .edit-modal {
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .edit-modal h2 {
+            margin-bottom: 20px;
+        }
+
+        .edit-modal label {
+            display: block;
+            margin: 12px 0 7px;
+            font-weight: 600;
+        }
+
+        .edit-modal input,
+        .edit-modal select,
+        .edit-modal textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #24213a;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 2000;
+        }
+
+        #toast.show {
+            opacity: 1;
+        }
+
+        @media(max-width: 600px) {
+            .teaching-section {
+                padding: 16px;
+            }
+        }
+    </style>
 </head>
 
-<body>
-<div class="layout">
+<body data-page="teaching">
 
-<aside class="sidebar">
-    <div class="brand">Lear<span>neo</span></div>
-    <div class="tagline">Teach What You Know. Learn What You Need.</div>
+<div class="app-layout">
 
-    <div class="nav-label">WORKSPACE</div>
-    <a class="nav-link" href="/dashboard.html"><span class="nav-icon">▦</span><span>Dashboard</span></a>
-    <a class="nav-link" href="/explore-skills.html"><span class="nav-icon">⌕</span><span>Explore Skills</span></a>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-    <div class="nav-label">MY ACTIVITIES</div>
-    <a class="nav-link" href="/my-learning.html"><span class="nav-icon">📚</span><span>My Learning</span></a>
-    <a class="nav-link active" href="/my-teaching.html"><span class="nav-icon">🎓</span><span>My Teaching</span></a>
-
-    <div class="nav-label">ACCOUNT</div>
-    <a class="nav-link" href="/dashboard.html"><span class="nav-icon">⚙</span><span>Dashboard</span></a>
-    <a class="nav-link" href="#" onclick="logout();return false"><span class="nav-icon">↪</span><span>Logout</span></a>
-</aside>
-
-<main class="main">
-    <div class="topbar">
-        <div class="breadcrumb">Workspace / My Teaching</div>
-        <div class="topbar-right">
-            <div class="avatar" id="userAvatar">U</div>
-        </div>
-    </div>
-
-    <div class="heading-row">
-        <div>
-            <h1 class="page-title">My Teaching</h1>
-            <p class="page-subtitle">Share your knowledge and help others grow.</p>
-        </div>
-        <button class="primary-btn" onclick="openAddModal()">＋ Add Teaching Skill</button>
-    </div>
-
-    <div class="stats">
-        <div class="stat-card">
-            <div class="stat-top"><span class="stat-label">Total Teaching Skills</span><span class="stat-icon">🎓</span></div>
-            <div class="stat-number" id="totalSkills">0</div>
-            <div class="stat-label">Skills you can teach</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-top"><span class="stat-label">Advanced Skills</span><span class="stat-icon">⭐</span></div>
-            <div class="stat-number" id="advancedSkills">0</div>
-            <div class="stat-label">Skills marked advanced</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-top"><span class="stat-label">Average Hourly Price</span><span class="stat-icon">₹</span></div>
-            <div class="stat-number" id="averagePrice">₹0</div>
-            <div class="stat-label">Across priced skills</div>
-        </div>
-    </div>
-
-    <div class="panel">
-        <div>
-            <h2 class="section-heading">Your Teaching Skills</h2>
-            <p class="section-note">Manage your expertise, experience and teaching price.</p>
+        <div class="logo">
+            <h2>Learneo<span>.</span></h2>
         </div>
 
-        <div class="toolbar">
-            <div class="search">
-                <span>⌕</span>
-                <input type="search" id="searchInput" placeholder="Search your teaching skills..." oninput="renderSkills()">
-            </div>
-            <select class="filter" id="levelFilter" onchange="renderSkills()">
-                <option value="">All Levels</option>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="explore-skills.html">Explore Skills</a>
+            <a href="explore-teachers.html">Explore Teachers</a>
+            <a href="find-learners.html">Find Learners</a>
+            <a href="my-learning.html">My Learning</a>
+            <a href="my-teaching.html" class="active">My Teaching</a>
+            <a href="requests.html">Requests</a>
+            <a href="sessions.html">Sessions</a>
+            <a href="messages.html">Messages</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="wallet.html">Wallet</a>
+            <a href="profile.html">My Profile</a>
+            <a href="reviews.html">Reviews</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" type="button">☰</button>
+            <h3>My Teaching</h3>
+        </header>
+
+        <div class="page-content">
+
+            <!-- Heading -->
+            <section class="teaching-header">
+                <div>
+                    <h1>My Teaching</h1>
+                    <p>Manage the skills you teach to other learners.</p>
+                </div>
+
+                <button class="btn" id="addTeachingBtn" type="button">
+                    + Add Teaching Skill
+                </button>
+            </section>
+
+            <!-- Stats -->
+            <section class="teaching-stats">
+
+                <div class="stat-card">
+                    <p>Teaching Skills</p>
+                    <h2 id="teachingSkillsCount">0</h2>
+                    <p>Skills you offer</p>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active Learners</p>
+                    <h2>0</h2>
+                    <p>Currently learning from you</p>
+                </div>
+
+                <div class="stat-card">
+                    <p>Sessions Completed</p>
+                    <h2>0</h2>
+                    <p>Your completed sessions</p>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Rating</p>
+                    <h2>0.0</h2>
+                    <p>Your teaching rating</p>
+                </div>
+
+            </section>
+
+            <!-- Teaching Skills -->
+            <section class="teaching-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Skills I'm Teaching</h2>
+                        <p class="sub">Manage your teaching skills and prices.</p>
+                    </div>
+
+                    <button class="btn soft" id="manageSkillsBtn" type="button">
+                        Manage Skills
+                    </button>
+                </div>
+
+                <div class="teaching-grid" id="teachingSkillsGrid">
+                    <p class="sub">Loading teaching skills...</p>
+                </div>
+
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="teaching-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p class="sub">Manage your teaching activities.</p>
+                    </div>
+                </div>
+
+                <div class="item-actions">
+                    <a href="requests.html" class="btn">View Requests</a>
+                    <a href="sessions.html" class="btn soft">My Sessions</a>
+                    <a href="messages.html" class="btn light">Messages</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</div>
+
+<!-- Edit Teaching Modal -->
+<div class="modal-overlay" id="editTeachingModal">
+
+    <div class="edit-modal">
+
+        <h2>Edit Teaching Skill</h2>
+
+        <form id="editTeachingForm">
+
+            <input type="hidden" id="editTeachingId">
+
+            <label for="editTeachingLevel">Skill Level</label>
+            <select id="editTeachingLevel" required>
                 <option value="BEGINNER">Beginner</option>
                 <option value="INTERMEDIATE">Intermediate</option>
                 <option value="ADVANCED">Advanced</option>
             </select>
-        </div>
 
-        <div class="skill-grid" id="skillGrid">
-            <div class="loading">Loading your teaching skills...</div>
-        </div>
-    </div>
-</main>
-</div>
+            <label for="editTeachingExperience">Experience (Years)</label>
+            <input type="number" id="editTeachingExperience"
+                   min="0" max="50" required>
 
-<div class="modal-overlay" id="skillModal">
-    <div class="modal">
-        <div class="modal-header">
-            <h2 id="modalTitle">Add Teaching Skill</h2>
-            <button class="close" onclick="closeModal()">×</button>
-        </div>
+            <label for="editTeachingPrice">Hourly Price (₹)</label>
+            <input type="number" id="editTeachingPrice"
+                   min="0" step="1" required>
 
-        <form id="skillForm">
-            <div class="form-group">
-                <label for="skillName">Skill Name *</label>
-                <input id="skillName" type="text" placeholder="e.g. Java Programming" required autocomplete="off">
-                <div style="font-size:10px;color:#858da6;margin-top:6px">Enter a skill that already exists in the Learneo skill catalogue.</div>
+            <label for="editTeachingDescription">Description</label>
+            <textarea id="editTeachingDescription"
+                      rows="4" maxlength="1000"></textarea>
+
+            <div class="item-actions">
+                <button type="button" class="btn light"
+                        id="cancelTeachingEdit">Cancel</button>
+
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="skillLevel">Your Level *</label>
-                    <select id="skillLevel" required>
-                        <option value="">Select level</option>
-                        <option value="BEGINNER">Beginner</option>
-                        <option value="INTERMEDIATE">Intermediate</option>
-                        <option value="ADVANCED">Advanced</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="experience">Experience (Years) *</label>
-                    <input id="experience" type="number" min="0" step="1" value="0" required>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="hourlyPrice">Hourly Teaching Price (₹) *</label>
-                <input id="hourlyPrice" type="number" min="0" step="1" placeholder="e.g. 300" required>
-            </div>
-
-            <div class="form-group">
-                <label for="description">About Your Teaching *</label>
-                <textarea id="description" maxlength="1000" placeholder="Describe what you can teach and your teaching approach..." required></textarea>
-            </div>
-
-            <div class="message" id="formMessage"></div>
-
-            <div class="modal-actions">
-                <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
-                <button type="submit" class="primary-btn" id="saveBtn">Save Teaching Skill</button>
-            </div>
         </form>
+
     </div>
 </div>
 
-<script>
-const API = "/api";
-const userId = localStorage.getItem("userId") || sessionStorage.getItem("userId");
-const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-const tokenType = localStorage.getItem("tokenType") || sessionStorage.getItem("tokenType") || "Bearer";
+<div id="toast"></div>
 
-let teachingSkills = [];
-let editingId = null;
+<script src="js/my-teaching.js"></script>
 
-function authHeaders(extra = {}) {
-    const headers = {...extra};
-    if (token) headers.Authorization = `${tokenType} ${token}`;
-    return headers;
-}
-
-async function apiRequest(url, options = {}) {
-    const response = await fetch(url, {
-        ...options,
-        headers: authHeaders(options.headers || {})
-    });
-
-    const text = await response.text();
-    let data = null;
-    try { data = text ? JSON.parse(text) : null; }
-    catch { data = text; }
-
-    if (!response.ok) {
-        if (response.status === 401 || response.status === 403) {
-            throw new Error("Session expired or access denied. Please login again.");
-        }
-        throw new Error(
-            (data && typeof data === "object" && (data.message || data.error))
-            || (typeof data === "string" && data)
-            || `Request failed (${response.status})`
-        );
-    }
-    return data;
-}
-
-function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("tokenType");
-    localStorage.removeItem("userId");
-    localStorage.removeItem("name");
-    localStorage.removeItem("email");
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("tokenType");
-    sessionStorage.removeItem("userId");
-    sessionStorage.removeItem("name");
-    sessionStorage.removeItem("email");
-    window.location.href = "/login.html";
-}
-
-function getDisplayName() {
-    return localStorage.getItem("name") ||
-           sessionStorage.getItem("name") || "User";
-}
-
-function getLevelLabel(level) {
-    const labels = {
-        BEGINNER: "Beginner",
-        INTERMEDIATE: "Intermediate",
-        ADVANCED: "Advanced"
-    };
-    return labels[(level || "").toUpperCase()] || level || "Not specified";
-}
-
-function normalizeLevel(level) {
-    return (level || "").toUpperCase();
-}
-
-async function loadSkills() {
-    if (!userId) {
-        document.getElementById("skillGrid").innerHTML =
-            `<div class="empty"><div class="empty-icon">🔐</div><h3>Please login first</h3><p>Your account information was not found.</p><a href="/login.html">Go to Login</a></div>`;
-        return;
-    }
-
-    try {
-        const result = await apiRequest(`${API}/user-skills/${encodeURIComponent(userId)}`);
-        const allSkills = Array.isArray(result) ? result : [];
-
-        teachingSkills = allSkills.filter(item =>
-            (item.skillType || item.type || "").toUpperCase() === "TEACH"
-        );
-
-        updateStats();
-        renderSkills();
-    } catch (error) {
-        document.getElementById("skillGrid").innerHTML =
-            `<div class="empty"><div class="empty-icon">⚠️</div><h3>Unable to load skills</h3><p>${escapeHtml(error.message)}</p><button class="primary-btn" onclick="loadSkills()">Try Again</button></div>`;
-    }
-}
-
-function updateStats() {
-    document.getElementById("totalSkills").textContent = teachingSkills.length;
-
-    document.getElementById("advancedSkills").textContent =
-        teachingSkills.filter(item => normalizeLevel(item.skillLevel) === "ADVANCED").length;
-
-    const prices = teachingSkills
-        .map(item => Number(item.hourlyPrice))
-        .filter(price => Number.isFinite(price) && price >= 0);
-
-    const average = prices.length
-        ? Math.round(prices.reduce((sum, price) => sum + price, 0) / prices.length)
-        : 0;
-
-    document.getElementById("averagePrice").textContent =
-        prices.length ? `₹${average.toLocaleString("en-IN")}` : "₹0";
-}
-
-function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-    })[char]);
-}
-
-function renderSkills() {
-    const grid = document.getElementById("skillGrid");
-    const search = document.getElementById("searchInput").value.trim().toLowerCase();
-    const level = document.getElementById("levelFilter").value;
-
-    const filtered = teachingSkills.filter(item => {
-        const name = item.skill?.name || item.skillName || "";
-        const matchesSearch = name.toLowerCase().includes(search);
-        const matchesLevel = !level || normalizeLevel(item.skillLevel) === level;
-        return matchesSearch && matchesLevel;
-    });
-
-    if (!filtered.length) {
-        grid.innerHTML = `
-            <div class="empty">
-                <div class="empty-icon">🎓</div>
-                <h3>${teachingSkills.length ? "No matching skills found" : "Start sharing your knowledge!"}</h3>
-                <p>${teachingSkills.length ? "Try changing your search or filter." : "Add your first teaching skill to help other learners."}</p>
-                ${teachingSkills.length ? "" : '<button class="primary-btn" onclick="openAddModal()">＋ Add Teaching Skill</button>'}
-            </div>`;
-        return;
-    }
-
-    grid.innerHTML = filtered.map(item => {
-        const name = item.skill?.name || item.skillName || "Unnamed Skill";
-        const description = item.description || "No teaching description added.";
-        const price = Number(item.hourlyPrice);
-        const experience = Number(item.experience);
-
-        return `
-        <article class="skill-card">
-            <div class="skill-head">
-                <div>
-                    <h3 class="skill-name">${escapeHtml(name)}</h3>
-                    <span class="level">${escapeHtml(getLevelLabel(item.skillLevel))}</span>
-                </div>
-                <span style="font-size:23px">🎓</span>
-            </div>
-
-            <p class="description">${escapeHtml(description)}</p>
-
-            <div class="details">
-                <div>
-                    <div class="detail-label">Hourly Price</div>
-                    <div class="detail-value">${Number.isFinite(price) ? "₹" + price.toLocaleString("en-IN") : "Not set"}</div>
-                </div>
-                <div>
-                    <div class="detail-label">Experience</div>
-                    <div class="detail-value">${Number.isFinite(experience) ? experience + (experience === 1 ? " Year" : " Years") : "Not set"}</div>
-                </div>
-            </div>
-
-            <div class="card-actions">
-                <button class="small-btn edit" onclick="editSkill(${Number(item.id)})">✎ Edit</button>
-                <button class="small-btn delete" onclick="deleteSkill(${Number(item.id)})">Delete</button>
-            </div>
-        </article>`;
-    }).join("");
-}
-
-function openAddModal() {
-    editingId = null;
-    document.getElementById("skillForm").reset();
-    document.getElementById("experience").value = "0";
-    document.getElementById("skillName").disabled = false;
-    document.getElementById("modalTitle").textContent = "Add Teaching Skill";
-    document.getElementById("saveBtn").textContent = "Save Teaching Skill";
-    document.getElementById("formMessage").textContent = "";
-    document.getElementById("skillModal").classList.add("show");
-}
-
-function closeModal() {
-    document.getElementById("skillModal").classList.remove("show");
-    editingId = null;
-}
-
-function editSkill(id) {
-    const item = teachingSkills.find(skill => Number(skill.id) === Number(id));
-    if (!item) return;
-
-    editingId = id;
-    document.getElementById("skillForm").reset();
-    document.getElementById("skillName").value = item.skill?.name || item.skillName || "";
-    document.getElementById("skillName").disabled = true;
-    document.getElementById("skillLevel").value = normalizeLevel(item.skillLevel);
-    document.getElementById("experience").value = item.experience ?? 0;
-    document.getElementById("hourlyPrice").value = item.hourlyPrice ?? "";
-    document.getElementById("description").value = item.description || "";
-
-    document.getElementById("modalTitle").textContent = "Edit Teaching Skill";
-    document.getElementById("saveBtn").textContent = "Update Teaching Skill";
-    document.getElementById("formMessage").textContent = "";
-    document.getElementById("skillModal").classList.add("show");
-}
-
-document.getElementById("skillForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const skillName = document.getElementById("skillName").value.trim();
-    const skillLevel = document.getElementById("skillLevel").value;
-    const experience = Number(document.getElementById("experience").value);
-    const hourlyPrice = Number(document.getElementById("hourlyPrice").value);
-    const description = document.getElementById("description").value.trim();
-    const message = document.getElementById("formMessage");
-    const saveBtn = document.getElementById("saveBtn");
-
-    if (!skillName || !skillLevel || !description) {
-        message.textContent = "Please fill all required fields.";
-        return;
-    }
-    if (!Number.isInteger(experience) || experience < 0 || !Number.isFinite(hourlyPrice) || hourlyPrice < 0) {
-        message.textContent = "Enter valid non-negative experience and price.";
-        return;
-    }
-
-    saveBtn.disabled = true;
-    saveBtn.textContent = "Saving...";
-    message.textContent = "";
-
-    try {
-        let skillId;
-
-        if (editingId === null) {
-            const searchResult = await apiRequest(
-                `${API}/skills/search?name=${encodeURIComponent(skillName)}`
-            );
-
-            const matches = Array.isArray(searchResult)
-                ? searchResult
-                : searchResult ? [searchResult] : [];
-
-            const matchedSkill = matches.find(skill =>
-                (skill.name || "").trim().toLowerCase() === skillName.toLowerCase()
-            );
-
-            if (!matchedSkill) {
-                throw new Error("This skill is not in the catalogue yet. Ask your administrator to add it first.");
-            }
-
-            skillId = matchedSkill.id;
-        }
-
-        const payload = {
-            skillType: "TEACH",
-            skillLevel,
-            description,
-            hourlyPrice,
-            experience
-        };
-
-        if (editingId === null) {
-            await apiRequest(
-                `${API}/user-skills/${encodeURIComponent(userId)}/${encodeURIComponent(skillId)}`,
-                {
-                    method: "POST",
-                    headers: {"Content-Type":"application/json"},
-                    body: JSON.stringify(payload)
-                }
-            );
-        } else {
-            await apiRequest(`${API}/user-skills/${encodeURIComponent(editingId)}`, {
-                method: "PUT",
-                headers: {"Content-Type":"application/json"},
-                body: JSON.stringify(payload)
-            });
-        }
-
-        closeModal();
-        await loadSkills();
-    } catch (error) {
-        message.textContent = error.message;
-    } finally {
-        saveBtn.disabled = false;
-        saveBtn.textContent = editingId === null ? "Save Teaching Skill" : "Update Teaching Skill";
-    }
-});
-
-async function deleteSkill(id) {
-    const item = teachingSkills.find(skill => Number(skill.id) === Number(id));
-    const name = item?.skill?.name || item?.skillName || "this skill";
-
-    if (!confirm(`Are you sure you want to remove ${name} from My Teaching?`)) return;
-
-    try {
-        await apiRequest(`${API}/user-skills/${encodeURIComponent(id)}`, {
-            method: "DELETE"
-        });
-        await loadSkills();
-    } catch (error) {
-        alert(error.message);
-    }
-}
-
-document.getElementById("skillModal").addEventListener("click", function(event) {
-    if (event.target === this) closeModal();
-});
-
-document.getElementById("userAvatar").textContent =
-    getDisplayName().trim().charAt(0).toUpperCase() || "U";
-
-loadSkills();
-</script>
 </body>
 </html>
