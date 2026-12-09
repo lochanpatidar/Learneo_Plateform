@@ -1,3 +1,4 @@
+
 package com.learneo.entity;
 
 import jakarta.persistence.*;
@@ -13,13 +14,15 @@ public class Skill {
     @Column(nullable = false, unique = true)
     private String name;
 
+    @Column(length = 1000)
     private String description;
 
-    // Default Constructor
+    @Column(length = 100)
+    private String category;
+
     public Skill() {
     }
 
-    // Getters and Setters
     public Long getId() {
         return id;
     }
@@ -42,5 +45,13 @@ public class Skill {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 }
