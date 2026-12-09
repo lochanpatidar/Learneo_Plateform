@@ -1,3 +1,4 @@
+
 package com.learneo.repository;
 
 import java.util.List;
@@ -14,4 +15,7 @@ public interface UserSkillRepository extends JpaRepository<UserSkill, Long> {
 
     boolean existsByUserIdAndSkillIdAndSkillType(
             Long userId, Long skillId, String skillType);
+
+    // Fetch TEACH skills from all users
+    List<UserSkill> findBySkillType(String skillType);
 }

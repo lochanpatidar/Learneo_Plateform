@@ -7,15 +7,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.learneo.dto.UserSkillRequest;
-import com.learneo.entity.User;
 import com.learneo.entity.Skill;
+import com.learneo.entity.User;
 import com.learneo.entity.UserSkill;
-import com.learneo.repository.UserRepository;
-import com.learneo.repository.SkillRepository;
-import com.learneo.repository.UserSkillRepository;
 import com.learneo.exception.ResourceAlreadyExistsException;
+import com.learneo.repository.SkillRepository;
+import com.learneo.repository.UserRepository;
+import com.learneo.repository.UserSkillRepository;
 
 @Service
+@Transactional
 public class UserSkillService {
 
     private final UserSkillRepository userSkillRepository;
@@ -32,92 +33,141 @@ public class UserSkillService {
         this.skillRepository = skillRepository;
     }
 
-    // Existing API support
+    // Add user skill
     public UserSkill addUserSkill(
-            Long userId, Long skillId, String skillType) {
+            Long userId,
+            Long skillId,
+            UserSkillRequest request,
+            String type) {
 
-        UserSkillRequest request = new UserSkillRequest();
-        request.setSkillType(skillType);
+        if (request == null) {
+            throw new IllegalArgumentException("Skill details are required.");
+        }
 
-        return addUserSkill(userId, skillId, request);
-    }
+        String skillType = request.getSkillType();
 
-    // Add skill with complete details
-    public UserSkill addUserSkill(
-            Long userId, Long skillId, UserSkillRequest request) {
+        if (skillType == null || skillType.isBlank()) {
+            skillType = type;
+        }
+
+        validateSkillType(skillType);
+        validateSkillDetails(request);
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found!"));
+                        new RuntimeException("User not found with ID: " + userId));
 
         Skill skill = skillRepository.findById(skillId)
                 .orElseThrow(() ->
-                        new RuntimeException("Skill not found!"));
-
-        String skillType = validateType(request.getSkillType());
+                        new RuntimeException("Skill not found with ID: " + skillId));
 
         if (userSkillRepository.existsByUserIdAndSkillIdAndSkillType(
                 userId, skillId, skillType)) {
 
             throw new ResourceAlreadyExistsException(
-                    "Skill already assigned!");
+                    "This skill is already added by the user.");
         }
 
         UserSkill userSkill = new UserSkill();
 
         userSkill.setUser(user);
         userSkill.setSkill(skill);
-        userSkill.setSkillType(skillType);
-        applyDetails(userSkill, request);
+        userSkill.setSkillType(skillType.toUpperCase());
+        userSkill.setSkillLevel(request.getSkillLevel());
+        userSkill.setDescription(request.getDescription());
+        userSkill.setHourlyPrice(request.getHourlyPrice());
+        userSkill.setExperience(request.getExperience());
 
         return userSkillRepository.save(userSkill);
     }
 
-    // Get all skills of a user
+    // Add skill using only skill type
+    public UserSkill addUserSkill(
+            Long userId,
+            Long skillId,
+            String skillType) {
+
+        validateSkillType(skillType);
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found with ID: " + userId));
+
+        Skill skill = skillRepository.findById(skillId)
+                .orElseThrow(() ->
+                        new RuntimeException("Skill not found with ID: " + skillId));
+
+        if (userSkillRepository.existsByUserIdAndSkillIdAndSkillType(
+                userId, skillId, skillType.toUpperCase())) {
+
+            throw new ResourceAlreadyExistsException(
+                    "This skill is already added by the user.");
+        }
+
+        UserSkill userSkill = new UserSkill();
+
+        userSkill.setUser(user);
+        userSkill.setSkill(skill);
+        userSkill.setSkillType(skillType.toUpperCase());
+
+        return userSkillRepository.save(userSkill);
+    }
+
+    // Get all skills of a particular user
+    @Transactional(readOnly = true)
     public List<UserSkill> getUserSkills(Long userId) {
 
         if (!userRepository.existsById(userId)) {
-            throw new RuntimeException("User not found!");
+            throw new RuntimeException("User not found with ID: " + userId);
         }
 
         return userSkillRepository.findByUserId(userId);
     }
 
-    // Get skills by type
+    // Get skills of a user by type
+    @Transactional(readOnly = true)
     public List<UserSkill> getUserSkillsByType(
-            Long userId, String skillType) {
+            Long userId,
+            String skillType) {
+
+        validateSkillType(skillType);
 
         if (!userRepository.existsById(userId)) {
-            throw new RuntimeException("User not found!");
+            throw new RuntimeException("User not found with ID: " + userId);
         }
 
-        skillType = validateType(skillType);
-
         return userSkillRepository.findByUserIdAndSkillType(
-                userId, skillType);
+                userId, skillType.toUpperCase());
     }
 
-    // Update skill details
-    @Transactional
-    public UserSkill updateUserSkill(Long id, UserSkillRequest request) {
+    // Get all teaching skills from all users
+    @Transactional(readOnly = true)
+    public List<UserSkill> getAllTeachingSkills() {
+
+        return userSkillRepository.findBySkillType("TEACH");
+    }
+
+    // Get all learning skills from all users
+    @Transactional(readOnly = true)
+    public List<UserSkill> getAllLearningSkills() {
+
+        return userSkillRepository.findBySkillType("LEARN");
+    }
+
+    // Update user skill
+    public UserSkill updateUserSkill(
+            Long id,
+            UserSkillRequest request) {
+
+        if (request == null) {
+            throw new IllegalArgumentException("Skill details are required.");
+        }
+
+        validateSkillDetails(request);
 
         UserSkill userSkill = userSkillRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("User skill not found!"));
-
-        if (request.getSkillType() != null
-                && !request.getSkillType().isBlank()) {
-            userSkill.setSkillType(validateType(request.getSkillType()));
-        }
-
-        applyDetails(userSkill, request);
-
-        return userSkillRepository.save(userSkill);
-    }
-
-    // Reusable field validation and update
-    private void applyDetails(
-            UserSkill userSkill, UserSkillRequest request) {
+                        new RuntimeException("User skill not found with ID: " + id));
 
         if (request.getSkillLevel() != null) {
             userSkill.setSkillLevel(request.getSkillLevel());
@@ -128,47 +178,53 @@ public class UserSkillService {
         }
 
         if (request.getHourlyPrice() != null) {
-            if (request.getHourlyPrice() < 0) {
-                throw new RuntimeException(
-                        "Hourly price cannot be negative!");
-            }
             userSkill.setHourlyPrice(request.getHourlyPrice());
         }
 
         if (request.getExperience() != null) {
-            if (request.getExperience() < 0) {
-                throw new RuntimeException(
-                        "Experience cannot be negative!");
-            }
             userSkill.setExperience(request.getExperience());
         }
-    }
 
-    private String validateType(String skillType) {
-
-        if (skillType == null) {
-            throw new RuntimeException(
-                    "Skill type must be TEACH or LEARN!");
-        }
-
-        skillType = skillType.trim().toUpperCase();
-
-        if (!"TEACH".equals(skillType)
-                && !"LEARN".equals(skillType)) {
-            throw new RuntimeException(
-                    "Skill type must be TEACH or LEARN!");
-        }
-
-        return skillType;
+        return userSkillRepository.save(userSkill);
     }
 
     // Delete user skill
     public void deleteUserSkill(Long id) {
 
-        if (!userSkillRepository.existsById(id)) {
-            throw new RuntimeException("User skill not found!");
+        UserSkill userSkill = userSkillRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("User skill not found with ID: " + id));
+
+        userSkillRepository.delete(userSkill);
+    }
+
+    // Validate skill type
+    private void validateSkillType(String skillType) {
+
+        if (skillType == null ||
+                (!skillType.equalsIgnoreCase("TEACH")
+                && !skillType.equalsIgnoreCase("LEARN"))) {
+
+            throw new IllegalArgumentException(
+                    "Skill type must be TEACH or LEARN.");
+        }
+    }
+
+    // Validate price and experience
+    private void validateSkillDetails(UserSkillRequest request) {
+
+        if (request.getHourlyPrice() != null
+                && request.getHourlyPrice() < 0) {
+
+            throw new IllegalArgumentException(
+                    "Hourly price cannot be negative.");
         }
 
-        userSkillRepository.deleteById(id);
+        if (request.getExperience() != null
+                && request.getExperience() < 0) {
+
+            throw new IllegalArgumentException(
+                    "Experience cannot be negative.");
+        }
     }
 }
