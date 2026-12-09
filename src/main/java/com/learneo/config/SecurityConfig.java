@@ -41,16 +41,27 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                // Public frontend pages and resources
                 .requestMatchers(
                     "/",
                     "/index.html",
                     "/login.html",
                     "/register.html",
+                    "/forgot-password.html",
                     "/dashboard.html",
                     "/admin-dashboard.html",
                     "/explore-skills.html",
+                    "/explore-teachers.html",
+                    "/find-learners.html",
                     "/my-learning.html",
+                    "/my-teaching.html",
+                    "/requests.html",
+                    "/messages.html",
+                    "/sessions.html",
+                    "/favorites.html",
+                    "/notifications.html",
+                    "/wallet.html",
+                    "/profile.html",
+                    "/reviews.html",
                     "/css/**",
                     "/js/**",
                     "/images/**"
@@ -58,6 +69,7 @@ public class SecurityConfig {
 
                 // Public authentication APIs
                 .requestMatchers(
+                    "/api/auth/**",
                     "/api/users/register",
                     "/api/users/login"
                 ).permitAll()
@@ -65,7 +77,7 @@ public class SecurityConfig {
                 // Admin APIs
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
-                // All other requests require authentication
+                // Other APIs require authentication
                 .anyRequest().authenticated()
             )
 

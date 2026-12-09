@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | Requests & Offers</title>
+    <link rel="stylesheet" href="css/learneo-pages.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">L</div>
+            <span>Learneo</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav">
+            <a href="dashboard.html"><span class="ico">⌂</span> Dashboard</a>
+            <a href="explore-teachers.html"><span class="ico">⌕</span> Explore Teachers</a>
+            <a href="find-learners.html"><span class="ico">♙</span> Find Learners</a>
+            <a href="my-learning.html"><span class="ico">▣</span> My Learning</a>
+            <a href="my-teaching.html"><span class="ico">◈</span> My Teaching</a>
+            <a href="requests.html" class="active"><span class="ico">⇄</span> Requests & Offers</a>
+            <a href="messages.html"><span class="ico">▤</span> Messages</a>
+            <a href="sessions.html"><span class="ico">▦</span> Sessions</a>
+        </nav>
+
+        <div class="nav-label">PERSONAL</div>
+        <nav class="nav">
+            <a href="favorites.html"><span class="ico">♡</span> Favorites</a>
+            <a href="notifications.html"><span class="ico">♧</span> Notifications</a>
+            <a href="wallet.html"><span class="ico">▤</span> Wallet & Earnings</a>
+            <a href="profile.html"><span class="ico">◉</span> My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="brand-mark">?</div>
+            <div>
+                <strong>Need help?</strong>
+                <p>Visit our support center</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="menuBtn">☰</button>
+            <div class="crumb">Workspace / <strong>Requests & Offers</strong></div>
+            <div class="top-actions">
+                <button class="icon-btn" onclick="location.href='notifications.html'">♧</button>
+                <div class="avatar">LP</div>
+            </div>
+        </header>
+
+        <section class="page-head">
+            <div>
+                <div class="eyebrow">CONNECT & COLLABORATE</div>
+                <h1>Requests & Offers</h1>
+                <p class="sub">Manage learning requests, teaching offers and price negotiations.</p>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Received Requests</span>
+                    <span class="stat-icon">↓</span>
+                </div>
+                <h2>03</h2>
+                <p>Requests from learners</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Sent Requests</span>
+                    <span class="stat-icon">↑</span>
+                </div>
+                <h2>02</h2>
+                <p>Waiting for teacher response</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Accepted</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+                <h2>05</h2>
+                <p>Mutually accepted requests</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Negotiations</span>
+                    <span class="stat-icon">₹</span>
+                </div>
+                <h2>02</h2>
+                <p>Price discussion in progress</p>
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <div>
+                    <h2>Manage Requests</h2>
+                    <p class="sub">Keep track of your learning and teaching connections.</p>
+                </div>
+            </div>
+
+            <div class="item-top" style="margin-bottom:20px; flex-wrap:wrap">
+                <button class="btn" id="receivedTab">Received Requests</button>
+                <button class="btn light" id="sentTab">Sent Requests</button>
+                <button class="btn light" id="acceptedTab">Accepted</button>
+            </div>
+
+            <div id="requestList" class="cards">
+
+                <div class="item-card request-card" data-status="received">
+                    <div class="item-top">
+                        <span class="tag amber">New Request</span>
+                        <span>📩</span>
+                    </div>
+                    <h3>Rahul Sharma</h3>
+                    <p>Wants to learn Java Programming from you.</p>
+                    <div class="list">
+                        <div class="row-item">
+                            <span>Skill</span>
+                            <strong>Java Programming</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Proposed price</span>
+                            <strong>₹250 / hour</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Level</span>
+                            <strong>Beginner</strong>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="accept">Accept</button>
+                        <button class="btn light" data-action="negotiate">Negotiate</button>
+                        <button class="btn soft" data-action="reject">Reject</button>
+                    </div>
+                </div>
+
+                <div class="item-card request-card" data-status="received">
+                    <div class="item-top">
+                        <span class="tag amber">New Request</span>
+                        <span>📩</span>
+                    </div>
+                    <h3>Priya Verma</h3>
+                    <p>Wants guidance in HTML and CSS development.</p>
+                    <div class="list">
+                        <div class="row-item">
+                            <span>Skill</span>
+                            <strong>HTML & CSS</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Proposed price</span>
+                            <strong>₹200 / hour</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Level</span>
+                            <strong>Intermediate</strong>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="accept">Accept</button>
+                        <button class="btn light" data-action="negotiate">Negotiate</button>
+                        <button class="btn soft" data-action="reject">Reject</button>
+                    </div>
+                </div>
+
+                <div class="item-card request-card" data-status="sent">
+                    <div class="item-top">
+                        <span class="tag amber">Pending</span>
+                        <span>⏳</span>
+                    </div>
+                    <h3>Ananya Patel</h3>
+                    <p>You requested to learn UI/UX Design.</p>
+                    <div class="list">
+                        <div class="row-item">
+                            <span>Skill</span>
+                            <strong>UI/UX Design</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Proposed price</span>
+                            <strong>₹300 / hour</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Status</span>
+                            <strong>Awaiting response</strong>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn light" data-action="view">View Details</button>
+                        <button class="btn soft" data-action="cancel">Cancel Request</button>
+                    </div>
+                </div>
+
+                <div class="item-card request-card" data-status="accepted">
+                    <div class="item-top">
+                        <span class="tag green">Accepted</span>
+                        <span>✓</span>
+                    </div>
+                    <h3>Aditya Singh</h3>
+                    <p>Your Spring Boot teaching request has been accepted.</p>
+                    <div class="list">
+                        <div class="row-item">
+                            <span>Skill</span>
+                            <strong>Spring Boot</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Agreed price</span>
+                            <strong>₹350 / hour</strong>
+                        </div>
+                        <div class="row-item">
+                            <span>Status</span>
+                            <strong>Ready to schedule</strong>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn" data-action="schedule">Schedule Session</button>
+                        <button class="btn light" data-action="message">Message</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="sub" id="emptyMessage" style="display:none; text-align:center; padding:30px">
+                No requests found in this category.
+            </p>
+
+        </section>
+
+        <div id="toast" class="toast"></div>
+
+    </main>
+</div>
+
+<script src="js/requests.js"></script>
+</body>
+</html>

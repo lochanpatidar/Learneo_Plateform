@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | Reviews & Ratings</title>
+    <link rel="stylesheet" href="css/learneo-pages.css">
+
+    <style>
+        .review-summary {
+            display:grid;
+            grid-template-columns:1fr 1.5fr;
+            gap:18px;
+            margin:24px 0;
+        }
+        .rating-card,.review-panel {
+            background:white;border:1px solid #edf0f5;
+            border-radius:16px;padding:22px;
+        }
+        .rating-big {
+            font-size:46px;font-weight:800;color:#292e48;
+            margin:8px 0;
+        }
+        .stars {color:#f4b740;letter-spacing:3px;font-size:18px}
+        .rating-card p {font-size:12px;color:#9299a9;margin:8px 0}
+        .rating-row {
+            display:grid;grid-template-columns:35px 1fr 30px;
+            align-items:center;gap:10px;margin:12px 0;
+            font-size:12px;color:#717990;
+        }
+        .rating-track {
+            height:8px;background:#f0f1f6;border-radius:20px;overflow:hidden;
+        }
+        .rating-fill {height:100%;background:#f4b740;border-radius:20px}
+        .review-tabs {display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+        .review-tabs button {
+            border:1px solid #e6e7ef;background:white;color:#737b91;
+            border-radius:10px;padding:9px 15px;cursor:pointer;font-weight:600;
+        }
+        .review-tabs button.active {background:#25234f;color:white;border-color:#25234f}
+        .review-list {display:grid;gap:14px}
+        .review-card {
+            background:white;border:1px solid #edf0f5;
+            border-radius:15px;padding:19px;
+        }
+        .review-top {display:flex;align-items:center;gap:12px}
+        .review-avatar {
+            width:43px;height:43px;border-radius:13px;
+            display:grid;place-items:center;background:#eeeaff;
+            color:#6559d9;font-weight:800;
+        }
+        .review-person {flex:1}
+        .review-person strong {display:block;font-size:13px;color:#30354d}
+        .review-person small {color:#9299a9;font-size:11px}
+        .review-date {font-size:11px;color:#9299a9}
+        .review-card .stars {font-size:14px;margin:13px 0 8px}
+        .review-card p {font-size:13px;color:#717990;line-height:1.7;margin:0}
+        .review-skill {
+            display:inline-block;margin-top:12px;padding:6px 10px;
+            background:#f2f0ff;color:#6559c9;border-radius:8px;font-size:11px;
+        }
+        .review-empty {display:none;text-align:center;padding:35px;color:#9299a9}
+        @media(max-width:750px) {
+            .review-summary {grid-template-columns:1fr}
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">L</div>
+            <span>Learneo</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav">
+            <a href="dashboard.html"><span class="ico">⌂</span> Dashboard</a>
+            <a href="explore-teachers.html"><span class="ico">⌕</span> Explore Teachers</a>
+            <a href="find-learners.html"><span class="ico">♧</span> Find Learners</a>
+            <a href="my-learning.html"><span class="ico">◫</span> My Learning</a>
+            <a href="my-teaching.html"><span class="ico">✦</span> My Teaching</a>
+        </nav>
+
+        <div class="nav-label">COMMUNICATION</div>
+        <nav class="nav">
+            <a href="requests.html"><span class="ico">⇄</span> Requests</a>
+            <a href="messages.html"><span class="ico">▤</span> Messages</a>
+            <a href="sessions.html"><span class="ico">◷</span> Sessions</a>
+            <a href="favorites.html"><span class="ico">♡</span> Favorites</a>
+            <a href="notifications.html"><span class="ico">♢</span> Notifications</a>
+            <a href="reviews.html" class="active"><span class="ico">★</span> Reviews</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="profile.html"><span class="ico">◎</span> My Profile</a>
+            <a href="wallet.html"><span class="ico">▣</span> Wallet & Earnings</a>
+            <a href="login.html"><span class="ico">↪</span> Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+            <div class="crumb">Workspace / <strong>Reviews & Ratings</strong></div>
+            <div class="top-actions">
+                <a href="profile.html" class="avatar">L</a>
+            </div>
+        </header>
+
+        <section class="page-head">
+            <div>
+                <div class="eyebrow">COMMUNITY FEEDBACK</div>
+                <h1>Reviews & Ratings</h1>
+                <p class="sub">See what people say about your teaching and learning experience.</p>
+            </div>
+        </section>
+
+        <section class="review-summary">
+
+            <div class="rating-card">
+                <span class="sub">YOUR AVERAGE RATING</span>
+                <div class="rating-big" id="averageRating">4.8</div>
+                <div class="stars">★★★★★</div>
+                <p id="ratingCount">Based on 12 reviews</p>
+            </div>
+
+            <div class="rating-card">
+                <h3 style="margin:0 0 18px;font-size:15px;color:#292e48">Rating Breakdown</h3>
+
+                <div class="rating-row">
+                    <span>5 ★</span>
+                    <div class="rating-track"><div class="rating-fill" style="width:80%"></div></div>
+                    <span>80%</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>4 ★</span>
+                    <div class="rating-track"><div class="rating-fill" style="width:15%"></div></div>
+                    <span>15%</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>3 ★</span>
+                    <div class="rating-track"><div class="rating-fill" style="width:5%"></div></div>
+                    <span>5%</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>2 ★</span>
+                    <div class="rating-track"><div class="rating-fill" style="width:0%"></div></div>
+                    <span>0%</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>1 ★</span>
+                    <div class="rating-track"><div class="rating-fill" style="width:0%"></div></div>
+                    <span>0%</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="review-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <h3 style="margin:0">Your Reviews</h3>
+                <span class="sub">Feedback from completed sessions</span>
+            </div>
+
+            <div class="review-tabs">
+                <button class="active" data-filter="all">All Reviews</button>
+                <button data-filter="received">Received</button>
+                <button data-filter="given">Given</button>
+            </div>
+
+            <div class="review-list" id="reviewList">
+
+                <article class="review-card" data-type="received">
+                    <div class="review-top">
+                        <div class="review-avatar">R</div>
+                        <div class="review-person">
+                            <strong>Rahul Sharma</strong>
+                            <small>Reviewed your teaching</small>
+                        </div>
+                        <span class="review-date">2 days ago</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>Excellent teaching experience! Concepts were explained clearly and the practical examples made Java much easier to understand.</p>
+                    <span class="review-skill">Java Programming</span>
+                </article>
+
+                <article class="review-card" data-type="received">
+                    <div class="review-top">
+                        <div class="review-avatar">A</div>
+                        <div class="review-person">
+                            <strong>Ananya Verma</strong>
+                            <small>Reviewed your teaching</small>
+                        </div>
+                        <span class="review-date">5 days ago</span>
+                    </div>
+                    <div class="stars">★★★★☆</div>
+                    <p>Very helpful session. I learned several useful concepts and got my doubts cleared.</p>
+                    <span class="review-skill">Python Programming</span>
+                </article>
+
+                <article class="review-card" data-type="given">
+                    <div class="review-top">
+                        <div class="review-avatar">S</div>
+                        <div class="review-person">
+                            <strong>Simran Patel</strong>
+                            <small>Your review for a teacher</small>
+                        </div>
+                        <span class="review-date">1 week ago</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>Great teacher! The session was interactive, well organized and easy to follow.</p>
+                    <span class="review-skill">Web Development</span>
+                </article>
+
+            </div>
+
+            <div class="review-empty" id="reviewEmpty">
+                <h3>No reviews found</h3>
+                <p>Reviews will appear here after completed sessions.</p>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="js/reviews.js"></script>
+</body>
+</html>

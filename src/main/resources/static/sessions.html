@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learneo | Sessions</title>
+    <link rel="stylesheet" href="css/learneo-pages.css">
+
+    <style>
+        .session-card {
+            background: #fff;
+            border: 1px solid #e9eaf2;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .session-card h3 {
+            margin: 12px 0 7px;
+        }
+
+        .session-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .session-meta div {
+            background: #f7f7fc;
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        .session-meta small {
+            display: block;
+            color: #777b8e;
+            margin-bottom: 5px;
+        }
+
+        .session-meta strong {
+            font-size: 13px;
+        }
+
+        .session-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .session-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .session-tabs button.active {
+            background: #6751df;
+            color: white;
+        }
+
+        .room-box {
+            background: #17172e;
+            color: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .room-box h2 {
+            color: white;
+        }
+
+        .room-box p {
+            color: #c8c7dd;
+        }
+
+        .room-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        @media(max-width:600px) {
+            .session-meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">L</div>
+            <span>Learneo</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav">
+            <a href="dashboard.html"><span class="ico">⌂</span> Dashboard</a>
+            <a href="explore-teachers.html"><span class="ico">⌕</span> Explore Teachers</a>
+            <a href="find-learners.html"><span class="ico">♙</span> Find Learners</a>
+            <a href="my-learning.html"><span class="ico">▣</span> My Learning</a>
+            <a href="my-teaching.html"><span class="ico">◈</span> My Teaching</a>
+            <a href="requests.html"><span class="ico">⇄</span> Requests & Offers</a>
+            <a href="messages.html"><span class="ico">▤</span> Messages</a>
+            <a href="sessions.html" class="active"><span class="ico">▦</span> Sessions</a>
+        </nav>
+
+        <div class="nav-label">PERSONAL</div>
+        <nav class="nav">
+            <a href="favorites.html"><span class="ico">♡</span> Favorites</a>
+            <a href="notifications.html"><span class="ico">♧</span> Notifications</a>
+            <a href="wallet.html"><span class="ico">▤</span> Wallet & Earnings</a>
+            <a href="profile.html"><span class="ico">◉</span> My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="brand-mark">?</div>
+            <div>
+                <strong>Need help?</strong>
+                <p>Visit our support center</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="menuBtn">☰</button>
+            <div class="crumb">Workspace / <strong>Sessions</strong></div>
+            <div class="top-actions">
+                <button class="icon-btn" onclick="location.href='notifications.html'">♧</button>
+                <div class="avatar">LP</div>
+            </div>
+        </header>
+
+        <section class="page-head">
+            <div>
+                <div class="eyebrow">YOUR LEARNING SCHEDULE</div>
+                <h1>Sessions & Learning Room</h1>
+                <p class="sub">Schedule sessions, manage meetings and continue your learning journey.</p>
+            </div>
+            <button class="btn" id="scheduleBtn">＋ Schedule Session</button>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Upcoming Sessions</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h2>02</h2>
+                <p>Scheduled sessions</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+                <h2>12</h2>
+                <p>Sessions completed</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Learning Hours</span>
+                    <span class="stat-icon">◴</span>
+                </div>
+                <h2>16.5</h2>
+                <p>Total learning time</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span>Cancelled</span>
+                    <span class="stat-icon">×</span>
+                </div>
+                <h2>01</h2>
+                <p>Cancelled sessions</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <div>
+                    <h2>My Sessions</h2>
+                    <p class="sub">Manage your upcoming and previous sessions.</p>
+                </div>
+            </div>
+
+            <div class="session-tabs">
+                <button class="btn active" data-filter="upcoming">Upcoming</button>
+                <button class="btn light" data-filter="completed">Completed</button>
+                <button class="btn light" data-filter="cancelled">Cancelled</button>
+            </div>
+
+            <div class="cards" id="sessionList">
+
+                <div class="session-card" data-status="upcoming">
+                    <div class="item-top">
+                        <span class="tag green">Confirmed</span>
+                        <span>💻</span>
+                    </div>
+
+                    <h3>Java Programming Session</h3>
+                    <p class="sub">With Rahul Sharma · Teaching</p>
+
+                    <div class="session-meta">
+                        <div>
+                            <small>DATE</small>
+                            <strong>12 December 2026</strong>
+                        </div>
+                        <div>
+                            <small>TIME</small>
+                            <strong>10:00 AM – 11:00 AM</strong>
+                        </div>
+                        <div>
+                            <small>DURATION</small>
+                            <strong>1 Hour</strong>
+                        </div>
+                        <div>
+                            <small>PRICE</small>
+                            <strong>₹300</strong>
+                        </div>
+                    </div>
+
+                    <div class="session-actions">
+                        <button class="btn" data-action="join">Join Learning Room</button>
+                        <button class="btn light" data-action="reschedule">Reschedule</button>
+                        <button class="btn soft" data-action="cancel">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="session-card" data-status="upcoming">
+                    <div class="item-top">
+                        <span class="tag green">Confirmed</span>
+                        <span>🎨</span>
+                    </div>
+
+                    <h3>UI/UX Design Basics</h3>
+                    <p class="sub">With Ananya Patel · Learning</p>
+
+                    <div class="session-meta">
+                        <div>
+                            <small>DATE</small>
+                            <strong>13 December 2026</strong>
+                        </div>
+                        <div>
+                            <small>TIME</small>
+                            <strong>04:00 PM – 05:00 PM</strong>
+                        </div>
+                        <div>
+                            <small>DURATION</small>
+                            <strong>1 Hour</strong>
+                        </div>
+                        <div>
+                            <small>PRICE</small>
+                            <strong>₹350</strong>
+                        </div>
+                    </div>
+
+                    <div class="session-actions">
+                        <button class="btn" data-action="join">Join Learning Room</button>
+                        <button class="btn light" data-action="reschedule">Reschedule</button>
+                        <button class="btn soft" data-action="cancel">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="session-card" data-status="completed">
+                    <div class="item-top">
+                        <span class="tag green">Completed</span>
+                        <span>✓</span>
+                    </div>
+
+                    <h3>HTML & CSS Fundamentals</h3>
+                    <p class="sub">With Priya Verma · Teaching</p>
+
+                    <div class="session-meta">
+                        <div>
+                            <small>DATE</small>
+                            <strong>05 December 2026</strong>
+                        </div>
+                        <div>
+                            <small>DURATION</small>
+                            <strong>1 Hour</strong>
+                        </div>
+                        <div>
+                            <small>PRICE</small>
+                            <strong>₹250</strong>
+                        </div>
+                        <div>
+                            <small>STATUS</small>
+                            <strong>Successfully completed</strong>
+                        </div>
+                    </div>
+
+                    <div class="session-actions">
+                        <button class="btn light" data-action="review">Write a Review</button>
+                        <button class="btn soft" data-action="details">View Details</button>
+                    </div>
+                </div>
+
+                <div class="session-card" data-status="cancelled">
+                    <div class="item-top">
+                        <span class="tag amber">Cancelled</span>
+                        <span>×</span>
+                    </div>
+
+                    <h3>Database Fundamentals</h3>
+                    <p class="sub">With Aditya Singh · Learning</p>
+
+                    <div class="session-meta">
+                        <div>
+                            <small>DATE</small>
+                            <strong>02 December 2026</strong>
+                        </div>
+                        <div>
+                            <small>STATUS</small>
+                            <strong>Cancelled</strong>
+                        </div>
+                    </div>
+
+                    <div class="session-actions">
+                        <button class="btn light" data-action="details">View Details</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="room-box">
+            <div class="room-icon">🎥</div>
+            <h2>Your Learning Room</h2>
+            <p>Join your confirmed sessions, communicate with your partner and share learning resources.</p>
+            <button class="btn" id="openRoomBtn">Open Learning Room</button>
+        </section>
+
+        <div id="toast" class="toast"></div>
+
+    </main>
+</div>
+
+<script src="js/sessions.js"></script>
+</body>
+</html>
