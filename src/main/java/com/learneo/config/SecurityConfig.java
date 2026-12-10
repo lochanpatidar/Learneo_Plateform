@@ -62,6 +62,7 @@ public class SecurityConfig {
                     "/wallet.html",
                     "/profile.html",
                     "/reviews.html",
+                    "/skill-hub.html",
                     "/css/**",
                     "/js/**",
                     "/images/**"
